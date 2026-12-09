@@ -1,0 +1,4 @@
+# core planner uses only the Python standard library
+matplotlib>=3.7   # charts (scripts/run_analysis.py)
+pytest>=7         # tests
+networkx>=3.0     # optional: reference timings in scripts/benchmark.py

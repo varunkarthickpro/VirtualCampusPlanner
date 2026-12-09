@@ -1,0 +1,28 @@
+id,name,category,x_m,y_m,floor,description
+MAIN_GATE,Main Gate,entry,0,250,0,Main entrance from Anekal road
+BUS_BAY,Bus Bay,transport,40,305,0,College bus drop and pick-up
+PARKING,Parking,transport,40,190,0,Two-wheeler and car parking
+SECURITY,Security Office,service,65,250,0,Visitor passes and lost and found
+J1,Entrance Junction,junction,130,250,0,Path junction after security
+ADMIN,Administrative Block,admin,165,330,0,"Admissions, accounts, registrar"
+ATM,ATM and Stationery,service,150,180,0,"ATM, xerox and stationery shop"
+J2,Central Plaza,junction,245,250,0,Central open plaza
+LIBRARY,Central Library,academic,245,345,0,Main library and reading hall
+AMPHI,Open Amphitheatre,event,245,165,0,Open-air amphitheatre
+ACAD_A,Academic Block A,academic,330,330,0,"School of Engineering, ground floor entrance"
+LIFT_A,Block A Lift Lobby,access,345,310,0,Lift lobby of Block A
+CSE_LAB,"Computer Labs (Block A, 2nd floor)",lab,335,335,2,Programming and DSA labs
+ARVR_LAB,"AR/VR Lab (Block A, 3rd floor)",lab,350,340,3,AR/VR and graphics lab
+ACAD_B,Academic Block B,academic,330,165,0,School of Business
+ACAD_C,Academic Block C,academic,420,250,0,School of Law and Humanities
+J3,North Walkway,junction,420,335,0,Covered walkway junction
+AUDITORIUM,Auditorium,event,420,410,0,"Main auditorium, 800 seats"
+FOOD_COURT,Food Court,food,505,250,0,Main food court
+CAFE,Campus Cafe,food,480,165,0,Coffee and snacks
+MEDICAL,Health Centre,service,505,335,0,First aid and doctor on call
+J4,East Junction,junction,565,250,0,Junction towards hostels and sports
+HOSTEL_B,Boys Hostel,hostel,625,330,0,Boys hostel blocks
+HOSTEL_G,Girls Hostel,hostel,625,165,0,Girls hostel blocks
+SPORTS,Indoor Sports Complex,sports,565,420,0,"Badminton, table tennis, gym"
+BASKETBALL,Basketball Court,sports,630,450,0,Two outdoor basketball courts
+FOOTBALL,Football Ground,sports,700,420,0,Main football ground

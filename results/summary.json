@@ -1,0 +1,387 @@
+{
+  "graph": {
+    "nodes": 27,
+    "places": 22,
+    "edges": 46,
+    "total_path_length_m": 4759.5,
+    "avg_degree": 3.41,
+    "max_degree": 6,
+    "accessible_edges_pct": 87.0,
+    "covered_edges_pct": 32.6,
+    "edge_types": {
+      "road": 11,
+      "footpath": 23,
+      "stairs": 6,
+      "ramp": 3,
+      "corridor": 1,
+      "lift": 2
+    }
+  },
+  "dijkstra_vs_floyd_mismatches": 0,
+  "accessibility": {
+    "place_pairs": 231,
+    "step_free_reachable": 231,
+    "pairs_needing_detour": 74,
+    "pct_pairs_needing_detour": 32.0,
+    "avg_extra_m_when_detour": 30.6,
+    "max_extra_pct": {
+      "from": "ARVR_LAB",
+      "to": "CSE_LAB",
+      "standard_m": 28.3,
+      "step_free_m": 77.3,
+      "extra_m": 49.0,
+      "extra_pct": 173.1
+    },
+    "top10": [
+      {
+        "from": "ARVR_LAB",
+        "to": "CSE_LAB",
+        "standard_m": 28.3,
+        "step_free_m": 77.3,
+        "extra_m": 49.0,
+        "extra_pct": 173.1
+      },
+      {
+        "from": "AMPHI",
+        "to": "LIBRARY",
+        "standard_m": 180.0,
+        "step_free_m": 376.1,
+        "extra_m": 196.1,
+        "extra_pct": 108.9
+      },
+      {
+        "from": "ACAD_A",
+        "to": "CSE_LAB",
+        "standard_m": 34.7,
+        "step_free_m": 59.9,
+        "extra_m": 25.2,
+        "extra_pct": 72.6
+      },
+      {
+        "from": "AMPHI",
+        "to": "CSE_LAB",
+        "standard_m": 253.9,
+        "step_free_m": 417.3,
+        "extra_m": 163.4,
+        "extra_pct": 64.4
+      },
+      {
+        "from": "ACAD_A",
+        "to": "AMPHI",
+        "standard_m": 219.2,
+        "step_free_m": 357.4,
+        "extra_m": 138.2,
+        "extra_pct": 63.0
+      },
+      {
+        "from": "ACAD_B",
+        "to": "LIBRARY",
+        "standard_m": 233.2,
+        "step_free_m": 371.7,
+        "extra_m": 138.5,
+        "extra_pct": 59.4
+      },
+      {
+        "from": "AMPHI",
+        "to": "ARVR_LAB",
+        "standard_m": 282.2,
+        "step_free_m": 424.8,
+        "extra_m": 142.6,
+        "extra_pct": 50.5
+      },
+      {
+        "from": "AMPHI",
+        "to": "AUDITORIUM",
+        "standard_m": 409.1,
+        "step_free_m": 547.3,
+        "extra_m": 138.2,
+        "extra_pct": 33.8
+      },
+      {
+        "from": "ACAD_C",
+        "to": "AMPHI",
+        "standard_m": 286.2,
+        "step_free_m": 377.1,
+        "extra_m": 90.9,
+        "extra_pct": 31.8
+      },
+      {
+        "from": "FOOTBALL",
+        "to": "SPORTS",
+        "standard_m": 135.0,
+        "step_free_m": 169.9,
+        "extra_m": 34.9,
+        "extra_pct": 25.9
+      }
+    ]
+  },
+  "top_hubs": [
+    [
+      "ACAD_A",
+      "Academic Block A",
+      82
+    ],
+    [
+      "J2",
+      "Central Plaza",
+      81
+    ],
+    [
+      "J3",
+      "North Walkway",
+      77
+    ],
+    [
+      "J1",
+      "Entrance Junction",
+      64
+    ],
+    [
+      "SECURITY",
+      "Security Office",
+      45
+    ],
+    [
+      "J4",
+      "East Junction",
+      29
+    ],
+    [
+      "AUDITORIUM",
+      "Auditorium",
+      25
+    ],
+    [
+      "CAFE",
+      "Campus Cafe",
+      23
+    ]
+  ],
+  "most_central_places": [
+    [
+      "ACAD_A",
+      "Academic Block A",
+      289.3
+    ],
+    [
+      "ACAD_C",
+      "Academic Block C",
+      308.5
+    ],
+    [
+      "LIBRARY",
+      "Central Library",
+      316.6
+    ],
+    [
+      "CSE_LAB",
+      "Computer Labs (Block A, 2nd floor)",
+      319.1
+    ],
+    [
+      "FOOD_COURT",
+      "Food Court",
+      334.6
+    ]
+  ],
+  "least_central_places": [
+    [
+      "BUS_BAY",
+      "Bus Bay",
+      477.0
+    ],
+    [
+      "BASKETBALL",
+      "Basketball Court",
+      490.5
+    ],
+    [
+      "FOOTBALL",
+      "Football Ground",
+      496.7
+    ]
+  ],
+  "bfs_vs_dijkstra": {
+    "pairs": 231,
+    "bfs_path_longer": 95,
+    "avg_extra_m": 67.2,
+    "max_extra_m": 258.5
+  },
+  "distance_vs_time_routes_differ": 52,
+  "critical_paths": [
+    {
+      "edge": "ACAD_A-J3",
+      "path_type": "footpath",
+      "pairs_disconnected": 0,
+      "pairs_longer": 74,
+      "avg_increase_m": 42.95
+    },
+    {
+      "edge": "SECURITY-J1",
+      "path_type": "road",
+      "pairs_disconnected": 0,
+      "pairs_longer": 62,
+      "avg_increase_m": 32.54
+    },
+    {
+      "edge": "J3-AUDITORIUM",
+      "path_type": "footpath",
+      "pairs_disconnected": 0,
+      "pairs_longer": 36,
+      "avg_increase_m": 12.0
+    },
+    {
+      "edge": "AUDITORIUM-SPORTS",
+      "path_type": "footpath",
+      "pairs_disconnected": 0,
+      "pairs_longer": 28,
+      "avg_increase_m": 11.01
+    },
+    {
+      "edge": "J3-MEDICAL",
+      "path_type": "footpath",
+      "pairs_disconnected": 0,
+      "pairs_longer": 32,
+      "avg_increase_m": 10.77
+    },
+    {
+      "edge": "ACAD_B-CAFE",
+      "path_type": "footpath",
+      "pairs_disconnected": 0,
+      "pairs_longer": 32,
+      "avg_increase_m": 10.63
+    },
+    {
+      "edge": "ADMIN-LIBRARY",
+      "path_type": "ramp",
+      "pairs_disconnected": 0,
+      "pairs_longer": 21,
+      "avg_increase_m": 10.57
+    },
+    {
+      "edge": "LIBRARY-ACAD_A",
+      "path_type": "footpath",
+      "pairs_disconnected": 0,
+      "pairs_longer": 18,
+      "avg_increase_m": 10.12
+    }
+  ],
+  "sample_routes": [
+    {
+      "from": "Main Gate",
+      "to": "AR/VR Lab (Block A, 3rd floor)",
+      "standard_m": 479.0,
+      "standard_min": 7.1,
+      "standard_segments": 6,
+      "step_free_m": 483.4,
+      "step_free_min": 7.1,
+      "step_free_segments": 6,
+      "standard_path": "MAIN_GATE > SECURITY > J1 > J2 > ACAD_A > CSE_LAB > ARVR_LAB",
+      "step_free_path": "MAIN_GATE > SECURITY > J1 > J2 > ACAD_A > LIFT_A > ARVR_LAB"
+    },
+    {
+      "from": "Girls Hostel",
+      "to": "Computer Labs (Block A, 2nd floor)",
+      "standard_m": 522.4,
+      "standard_min": 7.2,
+      "standard_segments": 6,
+      "step_free_m": 547.6,
+      "step_free_min": 7.8,
+      "step_free_segments": 7,
+      "standard_path": "HOSTEL_G > J4 > FOOD_COURT > ACAD_C > J3 > ACAD_A > CSE_LAB",
+      "step_free_path": "HOSTEL_G > J4 > FOOD_COURT > ACAD_C > J3 > ACAD_A > LIFT_A > CSE_LAB"
+    },
+    {
+      "from": "Bus Bay",
+      "to": "Central Library",
+      "standard_m": 326.1,
+      "standard_min": 4.5,
+      "standard_segments": 4,
+      "step_free_m": 326.1,
+      "step_free_min": 4.5,
+      "step_free_segments": 4,
+      "standard_path": "BUS_BAY > SECURITY > J1 > ADMIN > LIBRARY",
+      "step_free_path": "BUS_BAY > SECURITY > J1 > ADMIN > LIBRARY"
+    },
+    {
+      "from": "Boys Hostel",
+      "to": "Auditorium",
+      "standard_m": 322.0,
+      "standard_min": 4.1,
+      "standard_segments": 3,
+      "step_free_m": 322.0,
+      "step_free_min": 4.1,
+      "step_free_segments": 3,
+      "standard_path": "HOSTEL_B > MEDICAL > J3 > AUDITORIUM",
+      "step_free_path": "HOSTEL_B > MEDICAL > J3 > AUDITORIUM"
+    },
+    {
+      "from": "Academic Block B",
+      "to": "Football Ground",
+      "standard_m": 575.6,
+      "standard_min": 7.8,
+      "standard_segments": 5,
+      "step_free_m": 575.6,
+      "step_free_min": 7.8,
+      "step_free_segments": 5,
+      "standard_path": "ACAD_B > CAFE > FOOD_COURT > J4 > HOSTEL_B > FOOTBALL",
+      "step_free_path": "ACAD_B > CAFE > FOOD_COURT > J4 > HOSTEL_B > FOOTBALL"
+    },
+    {
+      "from": "Parking",
+      "to": "Open Amphitheatre",
+      "standard_m": 237.6,
+      "standard_min": 3.0,
+      "standard_segments": 2,
+      "step_free_m": 237.6,
+      "step_free_min": 3.0,
+      "step_free_segments": 2,
+      "standard_path": "PARKING > ATM > AMPHI",
+      "step_free_path": "PARKING > ATM > AMPHI"
+    }
+  ],
+  "tours": {
+    "3": {
+      "greedy_gap_pct": 2.27,
+      "greedy2opt_gap_pct": 0.0,
+      "exact_ms": 0.42,
+      "greedy2opt_ms": 0.42,
+      "pct_trials_greedy2opt_optimal": 100.0
+    },
+    "4": {
+      "greedy_gap_pct": 3.38,
+      "greedy2opt_gap_pct": 0.0,
+      "exact_ms": 0.55,
+      "greedy2opt_ms": 0.54,
+      "pct_trials_greedy2opt_optimal": 100.0
+    },
+    "5": {
+      "greedy_gap_pct": 4.44,
+      "greedy2opt_gap_pct": 0.02,
+      "exact_ms": 0.78,
+      "greedy2opt_ms": 0.6,
+      "pct_trials_greedy2opt_optimal": 97.5
+    },
+    "6": {
+      "greedy_gap_pct": 7.09,
+      "greedy2opt_gap_pct": 0.17,
+      "exact_ms": 1.99,
+      "greedy2opt_ms": 0.74,
+      "pct_trials_greedy2opt_optimal": 95.0
+    },
+    "7": {
+      "greedy_gap_pct": 10.49,
+      "greedy2opt_gap_pct": 0.21,
+      "exact_ms": 11.98,
+      "greedy2opt_ms": 0.92,
+      "pct_trials_greedy2opt_optimal": 95.0
+    },
+    "8": {
+      "greedy_gap_pct": 12.38,
+      "greedy2opt_gap_pct": 0.47,
+      "exact_ms": 55.56,
+      "greedy2opt_ms": 0.69,
+      "pct_trials_greedy2opt_optimal": 85.0
+    }
+  }
+}

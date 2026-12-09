@@ -1,0 +1,7 @@
+from,to,standard_m,standard_min,standard_segments,step_free_m,step_free_min,step_free_segments,standard_path,step_free_path
+Main Gate,"AR/VR Lab (Block A, 3rd floor)",479.0,7.1,6,483.4,7.1,6,MAIN_GATE > SECURITY > J1 > J2 > ACAD_A > CSE_LAB > ARVR_LAB,MAIN_GATE > SECURITY > J1 > J2 > ACAD_A > LIFT_A > ARVR_LAB
+Girls Hostel,"Computer Labs (Block A, 2nd floor)",522.4,7.2,6,547.6,7.8,7,HOSTEL_G > J4 > FOOD_COURT > ACAD_C > J3 > ACAD_A > CSE_LAB,HOSTEL_G > J4 > FOOD_COURT > ACAD_C > J3 > ACAD_A > LIFT_A > CSE_LAB
+Bus Bay,Central Library,326.1,4.5,4,326.1,4.5,4,BUS_BAY > SECURITY > J1 > ADMIN > LIBRARY,BUS_BAY > SECURITY > J1 > ADMIN > LIBRARY
+Boys Hostel,Auditorium,322.0,4.1,3,322.0,4.1,3,HOSTEL_B > MEDICAL > J3 > AUDITORIUM,HOSTEL_B > MEDICAL > J3 > AUDITORIUM
+Academic Block B,Football Ground,575.6,7.8,5,575.6,7.8,5,ACAD_B > CAFE > FOOD_COURT > J4 > HOSTEL_B > FOOTBALL,ACAD_B > CAFE > FOOD_COURT > J4 > HOSTEL_B > FOOTBALL
+Parking,Open Amphitheatre,237.6,3.0,2,237.6,3.0,2,PARKING > ATM > AMPHI,PARKING > ATM > AMPHI
