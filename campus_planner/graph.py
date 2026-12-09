@@ -122,6 +122,11 @@ class CampusGraph:
             return matches[0]
         if not matches:
             raise KeyError(f"no place matches {key!r}")
+        # prefer places where the text is a whole word of the name ("bus" -> Bus Bay, not Business)
+        words = [m for m in matches
+                 if k in self.nodes[m].name.lower().replace("(", " ").replace(")", " ").replace(",", " ").split()]
+        if len(words) == 1:
+            return words[0]
         raise KeyError(f"{key!r} is ambiguous: {', '.join(matches)}")
 
     def places(self):

@@ -135,6 +135,7 @@ def test_time_metric_never_slower_than_distance_route(g):
 def test_name_lookup(g):
     assert g.resolve("football") == "FOOTBALL"
     assert g.resolve("main_gate") == "MAIN_GATE"
+    assert g.resolve("bus") == "BUS_BAY"
     with pytest.raises(KeyError):
         g.resolve("lab")          # ambiguous
     with pytest.raises(KeyError):
