@@ -137,7 +137,7 @@ def test_name_lookup(g):
     assert g.resolve("main_gate") == "MAIN_GATE"
     assert g.resolve("bus") == "BUS_BAY"
     with pytest.raises(KeyError):
-        g.resolve("lab")          # ambiguous
+        g.resolve("block")        # ambiguous: several blocks
     with pytest.raises(KeyError):
         g.resolve("swimming pool")  # missing
 
