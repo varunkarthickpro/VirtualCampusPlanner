@@ -30,7 +30,7 @@ def _print_route(r, g):
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="campus_planner", description="Virtual Campus Tour Planner")
+    p = argparse.ArgumentParser(prog="campus_planner", description="Alliance University Virtual Campus Tour Planner")
     p.add_argument("--nodes", help="nodes CSV (default data/campus_nodes.csv)")
     p.add_argument("--edges", help="edges CSV (default data/campus_edges.csv)")
     sub = p.add_subparsers(dest="cmd", required=True)

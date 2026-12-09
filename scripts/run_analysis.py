@@ -140,7 +140,7 @@ def main():
 
     # ------------------------------------------------------------- charts
     fig, ax = plt.subplots(figsize=(9, 5.4))
-    draw_map(g, ax, title=f"Campus map as a graph ({len(g.nodes)} nodes, {len(g.edges)} paths)")
+    draw_map(g, ax, title=f"Alliance University Central Campus as a graph ({len(g.nodes)} nodes, {len(g.edges)} paths)")
     fig.tight_layout(); fig.savefig(CH / "campus_map.png"); plt.close(fig)
 
     # route comparison: the pair with the biggest detour

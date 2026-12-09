@@ -8,7 +8,7 @@ window.CAMPUS = {
    "x": 0.0,
    "y": 250.0,
    "floor": 0,
-   "description": "Main entrance from Anekal road"
+   "description": "Main entrance of Alliance University Central Campus, Anekal - Chandapura road"
   },
   {
    "id": "BUS_BAY",
@@ -93,12 +93,12 @@ window.CAMPUS = {
   },
   {
    "id": "ACAD_A",
-   "name": "Academic Block A",
+   "name": "Engineering Block A",
    "category": "academic",
    "x": 330.0,
    "y": 330.0,
    "floor": 0,
-   "description": "School of Engineering, ground floor entrance"
+   "description": "Alliance College of Engineering and Design and School of Advanced Computing"
   },
   {
    "id": "LIFT_A",
@@ -107,7 +107,7 @@ window.CAMPUS = {
    "x": 345.0,
    "y": 310.0,
    "floor": 0,
-   "description": "Lift lobby of Block A"
+   "description": "Lift lobby of Engineering Block A"
   },
   {
    "id": "CSE_LAB",
@@ -116,7 +116,7 @@ window.CAMPUS = {
    "x": 335.0,
    "y": 335.0,
    "floor": 2,
-   "description": "Programming and DSA labs"
+   "description": "Programming and DSA labs, School of Advanced Computing"
   },
   {
    "id": "ARVR_LAB",
@@ -129,21 +129,21 @@ window.CAMPUS = {
   },
   {
    "id": "ACAD_B",
-   "name": "Academic Block B",
+   "name": "School of Business Block",
    "category": "academic",
    "x": 330.0,
    "y": 165.0,
    "floor": 0,
-   "description": "School of Business"
+   "description": "Alliance School of Business"
   },
   {
    "id": "ACAD_C",
-   "name": "Academic Block C",
+   "name": "School of Law Block",
    "category": "academic",
    "x": 420.0,
    "y": 250.0,
    "floor": 0,
-   "description": "School of Law and Humanities"
+   "description": "Alliance School of Law and Humanities"
   },
   {
    "id": "J3",

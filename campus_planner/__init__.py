@@ -1,4 +1,4 @@
-"""Virtual Campus Tour Planner - shortest and step-free routes on a campus graph."""
+"""Alliance University Virtual Campus Tour Planner - shortest and step-free routes on a campus graph."""
 from .graph import CampusGraph, Edge, Node
 from .planner import NoRouteError, Route, Tour, plan_route, plan_tour
 

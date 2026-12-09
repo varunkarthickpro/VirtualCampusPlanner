@@ -118,7 +118,7 @@
   "top_hubs": [
     [
       "ACAD_A",
-      "Academic Block A",
+      "Engineering Block A",
       82
     ],
     [
@@ -160,12 +160,12 @@
   "most_central_places": [
     [
       "ACAD_A",
-      "Academic Block A",
+      "Engineering Block A",
       289.3
     ],
     [
       "ACAD_C",
-      "Academic Block C",
+      "School of Law Block",
       308.5
     ],
     [
@@ -316,7 +316,7 @@
       "step_free_path": "HOSTEL_B > MEDICAL > J3 > AUDITORIUM"
     },
     {
-      "from": "Academic Block B",
+      "from": "School of Business Block",
       "to": "Football Ground",
       "standard_m": 575.6,
       "standard_min": 7.8,
