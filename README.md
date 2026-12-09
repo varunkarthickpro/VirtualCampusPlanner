@@ -10,7 +10,7 @@ A route planner for **Alliance University, Central Campus** (Chikkahagade, Aneka
 > Course project, Topics: DSA II, AR/VR.
 > Alliance University, IT ARVR / IT DA / CC IT · Class in-charge: Sudhir Chaudhary
 
-**Live demo:** https://varunkarthickpro.github.io/VirtualCampusPlanner/ (served from the `docs/` folder by GitHub Pages)
+**Live demo:** https://varunkarthickpro.github.io/VirtualCampusPlanner/ (GitHub Pages from the `docs/` folder; enable it under Settings → Pages → Deploy from branch `main`, folder `/docs`). You can also open `docs/index.html` directly.
 
 ![Main Gate to AR/VR Lab](results/charts/route_gate_to_arvr.png)
 
