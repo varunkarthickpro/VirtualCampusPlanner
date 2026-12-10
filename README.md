@@ -60,8 +60,17 @@ python scripts/benchmark.py            # timing comparisons -> results/benchmark
 python scripts/run_analysis.py         # all analysis + charts -> results/ and results/charts/
 ```
 
-To open the **web demo** locally, open `docs/index.html` in a browser. The 3D view loads three.js
-from a CDN, so it needs internet access.
+To open the **website** locally, serve the `docs/` folder and open it in a browser:
+
+```bash
+cd docs
+python -m http.server 8000      # then open http://localhost:8000
+```
+
+* `docs/index.html`: animated project website (GSAP scroll animations, live Dijkstra route, step-by-step walkthrough).
+* `docs/planner.html`: the interactive planner (2D map + 3D/VR view).
+
+GSAP and three.js are bundled in `docs/vendor/`, so the site works offline.
 
 ### Sample output
 
@@ -102,7 +111,7 @@ campus_planner/
   analysis.py    detours, hubs, closeness, BFS vs Dijkstra, path-closure impact
   cli.py         command-line interface
 data/            team-built campus map (CSV)
-docs/            web demo (2D + 3D), GitHub Pages
+docs/            website (index.html), planner (planner.html, 2D + 3D), bundled libraries (vendor/)
 scripts/         benchmark.py, run_analysis.py, export_web.py
 results/         CSV results, summary.json, charts/
 report/          analysis report (DOCX + PDF) and presentation slides
