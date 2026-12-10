@@ -203,9 +203,9 @@
   ],
   "bfs_vs_dijkstra": {
     "pairs": 231,
-    "bfs_path_longer": 95,
-    "avg_extra_m": 67.2,
-    "max_extra_m": 258.5
+    "bfs_path_longer": 91,
+    "avg_extra_m": 62.5,
+    "max_extra_m": 225.9
   },
   "distance_vs_time_routes_differ": 52,
   "critical_paths": [
@@ -252,7 +252,7 @@
       "avg_increase_m": 10.63
     },
     {
-      "edge": "ADMIN-LIBRARY",
+      "edge": "PARKING-LIBRARY",
       "path_type": "ramp",
       "pairs_disconnected": 0,
       "pairs_longer": 21,
@@ -300,8 +300,8 @@
       "step_free_m": 326.1,
       "step_free_min": 4.5,
       "step_free_segments": 4,
-      "standard_path": "BUS_BAY > SECURITY > J1 > ADMIN > LIBRARY",
-      "step_free_path": "BUS_BAY > SECURITY > J1 > ADMIN > LIBRARY"
+      "standard_path": "BUS_BAY > SECURITY > J1 > PARKING > LIBRARY",
+      "step_free_path": "BUS_BAY > SECURITY > J1 > PARKING > LIBRARY"
     },
     {
       "from": "Boys Hostel",
@@ -330,14 +330,14 @@
     {
       "from": "Parking",
       "to": "Open Amphitheatre",
-      "standard_m": 237.6,
-      "standard_min": 3.0,
-      "standard_segments": 2,
-      "step_free_m": 237.6,
-      "step_free_min": 3.0,
-      "step_free_segments": 2,
-      "standard_path": "PARKING > ATM > AMPHI",
-      "step_free_path": "PARKING > ATM > AMPHI"
+      "standard_m": 261.4,
+      "standard_min": 6.4,
+      "standard_segments": 3,
+      "step_free_m": 294.7,
+      "step_free_min": 3.8,
+      "step_free_segments": 3,
+      "standard_path": "PARKING > LIBRARY > J2 > AMPHI",
+      "step_free_path": "PARKING > J1 > ATM > AMPHI"
     }
   ],
   "tours": {

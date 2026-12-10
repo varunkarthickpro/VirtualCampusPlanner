@@ -23,8 +23,8 @@ window.CAMPUS = {
    "id": "PARKING",
    "name": "Parking",
    "category": "transport",
-   "x": 40.0,
-   "y": 190.0,
+   "x": 165.0,
+   "y": 330.0,
    "floor": 0,
    "description": "Two-wheeler and car parking"
   },
@@ -50,8 +50,8 @@ window.CAMPUS = {
    "id": "ADMIN",
    "name": "Administrative Block",
    "category": "admin",
-   "x": 165.0,
-   "y": 330.0,
+   "x": 40.0,
+   "y": 190.0,
    "floor": 0,
    "description": "Admissions, accounts, registrar"
   },
@@ -264,7 +264,7 @@ window.CAMPUS = {
   },
   {
    "u": "MAIN_GATE",
-   "v": "PARKING",
+   "v": "ADMIN",
    "distance": 82.9,
    "type": "road",
    "accessible": true,
@@ -279,7 +279,7 @@ window.CAMPUS = {
    "covered": true
   },
   {
-   "u": "PARKING",
+   "u": "ADMIN",
    "v": "SECURITY",
    "distance": 74.8,
    "type": "footpath",
@@ -296,7 +296,7 @@ window.CAMPUS = {
   },
   {
    "u": "J1",
-   "v": "ADMIN",
+   "v": "PARKING",
    "distance": 100.4,
    "type": "footpath",
    "accessible": true,
@@ -319,7 +319,7 @@ window.CAMPUS = {
    "covered": false
   },
   {
-   "u": "PARKING",
+   "u": "ADMIN",
    "v": "ATM",
    "distance": 127.0,
    "type": "road",
@@ -335,7 +335,7 @@ window.CAMPUS = {
    "covered": false
   },
   {
-   "u": "ADMIN",
+   "u": "PARKING",
    "v": "LIBRARY",
    "distance": 81.4,
    "type": "ramp",

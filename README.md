@@ -124,8 +124,8 @@ All figures come from `scripts/run_analysis.py` and `scripts/benchmark.py`.
   (82, 81 and 77 of 231). These are good places for signboards and a help desk.
 * **Weak links:** closing the Block A to North Walkway path makes 74 routes longer, by 43 m per trip
   on average. No single closed path cuts the campus in two.
-* **BFS vs Dijkstra:** for 95 of 231 pairs, the route with the fewest segments is longer in
-  metres, by up to 259 m. This is why weights matter.
+* **BFS vs Dijkstra:** for 91 of 231 pairs, the route with the fewest segments is longer in
+  metres, by up to 226 m. This is why weights matter.
 * **Distance vs time:** 52 pairs get a different route when the planner optimises for time,
   because stairs and lifts are slow.
 * **Speed:** the heap version of Dijkstra takes 0.04 ms on the campus and 3.7 ms on 3,200 nodes.
