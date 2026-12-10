@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alliance University - Virtual Campus Tour Planner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%232a6f97%27/%3E%3C/svg%3E">
 <style>
   :root { --ink:#1d2731; --muted:#5d6b78; --line:#d6dde3; --bg:#f5f7f9; --blue:#2a6f97; --orange:#e07a1f; --green:#2e8b57; --red:#c0392b; }
   * { box-sizing:border-box; }
@@ -71,7 +72,7 @@
   <section class="view">
     <div class="tabs"><button id="t2" class="on" type="button">2D map</button><button id="t3" type="button">3D view</button></div>
     <div id="map2d"></div>
-    <div id="map3d"><div id="hint3d">Drag to rotate, scroll to zoom. The orange dot walks the route.</div></div>
+    <div id="map3d"><div id="msg3d" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5d6b78;font-size:14px;text-align:center;padding:20px">Loading the 3D view (needs internet for three.js)...</div><div id="hint3d">Drag to rotate, scroll to zoom. The orange dot walks the route.</div></div>
     <div class="legend">
       <span><i style="background:var(--blue);height:5px"></i>selected route</span>
       <span><i style="background:#f0b37a;height:5px"></i>comparison route</span>
@@ -214,7 +215,7 @@ function draw2d() {
 // ---------------------------------------------------------------- 3D view (three.js)
 let draw3d = () => {};
 $("t2").onclick = () => { $("t2").classList.add("on"); $("t3").classList.remove("on"); $("map2d").style.display = ""; $("map3d").style.display = "none"; };
-$("t3").onclick = () => { $("t3").classList.add("on"); $("t2").classList.remove("on"); $("map2d").style.display = "none"; $("map3d").style.display = "block"; window.dispatchEvent(new Event("resize")); draw3d(); };
+$("t3").onclick = () => { $("t3").classList.add("on"); $("t2").classList.remove("on"); $("map2d").style.display = "none"; $("map3d").style.display = "block"; requestAnimationFrame(() => { window.dispatchEvent(new Event("resize")); draw3d(); }); };
 run();
 </script>
 
@@ -232,14 +233,16 @@ const box = document.getElementById("map3d");
 const FLOOR = 4, cx = 340, cy = 290;
 const P = (n, lift = 1.2) => new THREE.Vector3(n.x - cx, n.floor * FLOOR + lift, -(n.y - cy));
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
+catch (e) { document.getElementById("msg3d").textContent = "This browser cannot show 3D (WebGL is off). Try Chrome or Edge with hardware acceleration on."; throw e; }
 renderer.setPixelRatio(devicePixelRatio);
 renderer.xr.enabled = true;
 box.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xdfe9f2);
 const camera = new THREE.PerspectiveCamera(50, 1, 1, 4000);
-camera.position.set(-20, 380, 420);
+camera.position.set(0, 520, 560);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 0, 0); controls.maxPolarAngle = Math.PI / 2.1;
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.1));
@@ -302,9 +305,12 @@ renderer.setAnimationLoop(() => {
 });
 const vr = VRButton.createButton(renderer); vr.style.position = "absolute"; box.appendChild(vr);
 window.draw3dImpl();
+document.getElementById("msg3d").remove();
 </script>
 <script>
 // connect the classic script to the 3D module
+setTimeout(() => { if (!window.draw3dImpl) { const m = document.getElementById("msg3d");
+  if (m) m.innerHTML = "The 3D view could not load.<br>Check your internet connection (three.js comes from cdn.jsdelivr.net), then press Ctrl+F5."; } }, 8000);
 window.__routes = () => [current, other];
 draw3d = () => { if (window.draw3dImpl) window.draw3dImpl(); };
 </script>
