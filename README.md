@@ -155,16 +155,8 @@ All figures come from `scripts/run_analysis.py` and `scripts/benchmark.py`.
 3. Presentation: `report/Virtual_Campus_Tour_Planner_Slides.pptx`, a 5-minute talk with a live demo
    (CLI and web demo).
 
-## 7. Team
 
-| Member | Role |
-|---|---|
-| Varun Karthick K | Team lead, graph algorithms (Dijkstra, tours), integration |
-| _add name_ | Campus map data collection (nodes and edges CSV) |
-| _add name_ | Testing and benchmarking, charts |
-| _add name_ | 3D/AR web view and presentation |
-
-## 8. Limitations and next steps
+## 7. Limitations and next steps
 
 * Distances are estimated from the campus layout. Walking the routes and measuring them would make
   the map more exact.
