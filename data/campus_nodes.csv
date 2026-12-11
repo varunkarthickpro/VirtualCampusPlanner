@@ -12,7 +12,7 @@ AMPHI,Open Amphitheatre,event,245,165,0,Open-air amphitheatre
 ACAD_A,Engineering Block A,academic,330,330,0,Alliance College of Engineering and Design and School of Advanced Computing
 LIFT_A,Block A Lift Lobby,access,345,310,0,Lift lobby of Engineering Block A
 CSE_LAB,"Computer Labs (Block A, 2nd floor)",lab,335,335,2,"Programming and DSA labs, School of Advanced Computing"
-ARVR_LAB,"AR/VR Lab (Block A, 3rd floor)",lab,350,340,3,AR/VR and graphics lab
+ARVR_LAB,"AR/VR Lab (Block A)",lab,350,340,3,AR/VR and graphics lab
 ACAD_B,School of Business Block,academic,330,165,0,Alliance School of Business
 ACAD_C,School of Law Block,academic,420,250,0,Alliance School of Law and Humanities
 J3,North Walkway,junction,420,335,0,Covered walkway junction

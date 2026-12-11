@@ -269,7 +269,7 @@
   "sample_routes": [
     {
       "from": "Main Gate",
-      "to": "AR/VR Lab (Block A, 3rd floor)",
+      "to": "AR/VR Lab (Block A)",
       "standard_m": 479.0,
       "standard_min": 7.1,
       "standard_segments": 6,

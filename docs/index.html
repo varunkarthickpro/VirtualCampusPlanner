@@ -132,7 +132,7 @@
 </div>
 <div class="dots" id="dots"></div>
 
-<script src="campus-data.js?v=2026-12-11b"></script>
+<script src="campus-data.js?v=2026-12-11c"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
@@ -218,7 +218,7 @@ function label(text, pos, size = 1) {
 }
 for (const n of C.nodes) {
   if (n.category === "junction" || n.category === "access") continue;
-  if (n.category === "lab") { label(short(n) + ` · F${n.floor}`, V(n, 8), .8); continue; }
+  if (n.category === "lab") { label(n.id === "ARVR_LAB" ? short(n) : short(n) + ` · F${n.floor}`, V(n, 8), .8); continue; }
   const h = H[n.category] ?? 10, w = W[n.category] ?? 20, col = COL[n.category] ?? 0x8899aa;
   const geo = new THREE.BoxGeometry(w, h, w * .7);
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x102234, roughness: .55, metalness: .25, emissive: col, emissiveIntensity: .05,
@@ -276,7 +276,7 @@ addEventListener("resize", resize); resize();
 
 // ---------------------------------------------------------------- inputs
 const fromSel = $("#from"), toSel = $("#to"), accBox = $("#acc");
-for (const s of [fromSel, toSel]) for (const p of places) s.add(new Option(short(p) + (p.floor ? ` (floor ${p.floor})` : ""), p.id));
+for (const s of [fromSel, toSel]) for (const p of places) s.add(new Option(short(p) + (p.floor && p.id !== "ARVR_LAB" ? ` (floor ${p.floor})` : ""), p.id));
 fromSel.value = "MAIN_GATE"; toSel.value = "ARVR_LAB";
 const fmtT = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 function stepText(i) {

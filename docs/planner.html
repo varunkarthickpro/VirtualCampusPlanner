@@ -83,7 +83,7 @@
   </section>
 </main>
 
-<script src="campus-data.js?v=2026-12-10-swap"></script>
+<script src="campus-data.js?v=2026-12-11c"></script>
 <script>
 // ---------------------------------------------------------------- graph + Dijkstra
 const C = window.CAMPUS;
@@ -203,7 +203,7 @@ function draw2d() {
     s += `<circle class="node" data-id="${n.id}" cx="${px(n)}" cy="${py(n)}" r="${small ? 3 : isEnd ? 9 : 6.5}"
       fill="${small ? "#c4ccd4" : colours[n.category] || "#333"}" stroke="${isEnd ? "#16324a" : "#fff"}" stroke-width="${isEnd ? 3 : 1.5}">
       <title>${n.name}${n.floor ? " (floor " + n.floor + ")" : ""}</title></circle>`;
-    if (!small) s += `<text x="${px(n) + 8}" y="${py(n) - 7}">${n.name.split(" (")[0]}${n.floor ? " F" + n.floor : ""}</text>`;
+    if (!small) s += `<text x="${px(n) + 8}" y="${py(n) - 7}">${n.name.split(" (")[0]}${n.floor && n.id !== "ARVR_LAB" ? " F" + n.floor : ""}</text>`;
   }
   s += "</svg>";
   $("map2d").innerHTML = s;
@@ -269,7 +269,7 @@ function label(text, pos) {
 }
 for (const n of C.nodes) {
   if (n.category === "junction" || n.category === "access") continue;
-  if (n.category === "lab") { label(n.name.split(" (")[0] + " F" + n.floor, P(n, 8)); continue; }
+  if (n.category === "lab") { label(n.name.split(" (")[0] + (n.id === "ARVR_LAB" ? "" : " F" + n.floor), P(n, 8)); continue; }
   const h = H[n.category] ?? 6, w = n.category === "sports" ? 50 : n.category === "hostel" ? 36 : 28;
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * .7),
     new THREE.MeshLambertMaterial({ color: COL[n.category] ?? 0x999999, transparent: n.id === "ACAD_A", opacity: n.id === "ACAD_A" ? .35 : 1 }));

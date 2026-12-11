@@ -59,7 +59,7 @@ def draw_map(g, ax, routes=(), title=""):
         ax.scatter(n.x, n.y, s=18 if small else 55, color=CAT_COLOURS.get(n.category, "#333"), zorder=3,
                    edgecolor="white", lw=.8)
         if not small:
-            lbl = n.name.split(" (")[0] + (f" (F{n.floor})" if n.floor else "")
+            lbl = n.name.split(" (")[0] + (f" (F{n.floor})" if n.floor and n.id != "ARVR_LAB" else "")
             off = LABEL_OFFSETS.get(n.id, (4, 5))
             ax.annotate(lbl, (n.x, n.y), xytext=off, textcoords="offset points", fontsize=6.5, zorder=4,
                         arrowprops=dict(arrowstyle="-", color="#999", lw=.5) if n.id in LABEL_OFFSETS else None)
@@ -157,7 +157,7 @@ def main():
     fig, ax = plt.subplots(figsize=(9, 5.4))
     draw_map(g, ax, routes=[(r.path, BLUE, f"shortest (stairs): {r.distance_m:.0f} m, {r.minutes:.1f} min", -3),
                             (ra.path, ORANGE, f"step-free (lift): {ra.distance_m:.0f} m, {ra.minutes:.1f} min", 3)],
-             title="Main Gate to AR/VR Lab (3rd floor)")
+             title="Main Gate to AR/VR Lab")
     fig.tight_layout(); fig.savefig(CH / "route_gate_to_arvr.png"); plt.close(fig)
 
     # detour distribution

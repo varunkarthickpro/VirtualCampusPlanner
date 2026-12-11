@@ -120,7 +120,7 @@ window.CAMPUS = {
   },
   {
    "id": "ARVR_LAB",
-   "name": "AR/VR Lab (Block A, 3rd floor)",
+   "name": "AR/VR Lab (Block A)",
    "category": "lab",
    "x": 350.0,
    "y": 340.0,

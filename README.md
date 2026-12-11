@@ -76,13 +76,13 @@ GSAP, Lenis and three.js are bundled in `docs/vendor/`, so the site works offlin
 
 ```
 $ python -m campus_planner route "Main Gate" "AR/VR Lab" --accessible
-Route: Main Gate -> AR/VR Lab (Block A, 3rd floor)  [step-free (wheelchair accessible), by distance]
+Route: Main Gate -> AR/VR Lab (Block A)  [step-free (wheelchair accessible), by distance]
    1. Walk along the road to Security Office (75 m)
    2. Walk along the road to Entrance Junction (75 m)
    3. Walk along the road to Central Plaza (132 m)
    4. Walk along the footpath to Engineering Block A (134 m)
    5. Walk along the corridor to Block A Lift Lobby (25 m)
-   6. Take the lift to floor 3 and go to AR/VR Lab (Block A, 3rd floor) (42 m incl. vertical)
+   6. Take the lift to floor 3 and go to AR/VR Lab (Block A) (42 m incl. vertical)
 Total: 483 m, about 7 min 03 s walking, 6 segments
 
 $ python -m campus_planner tour MAIN_GATE LIBRARY CSE_LAB FOOD_COURT FOOTBALL --round-trip
