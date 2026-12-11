@@ -67,10 +67,10 @@ cd docs
 python -m http.server 8000      # then open http://localhost:8000
 ```
 
-* `docs/index.html`: animated project website with a scroll-guided story: Lenis smooth scrolling, a Vanta.js network background, GSAP scroll animations, a pinned guided tour that walks the route as you scroll, cursor lighting and spotlight cards.
+* `docs/index.html`: 3D scroll tour. Pick a start, a destination and step-free if needed, then scroll: the camera follows a glowing marker along the Dijkstra route through a 3D campus (three.js with bloom lighting, GSAP ScrollTrigger and Lenis smooth scroll).
 * `docs/planner.html`: the interactive planner (2D map + 3D/VR view).
 
-GSAP, Lenis, Vanta.js and three.js are bundled in `docs/vendor/`, so the site works offline (fonts load from Google Fonts when online).
+GSAP, Lenis and three.js are bundled in `docs/vendor/`, so the site works offline (fonts load from Google Fonts when online).
 
 ### Sample output
 
