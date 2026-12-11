@@ -67,10 +67,10 @@ cd docs
 python -m http.server 8000      # then open http://localhost:8000
 ```
 
-* `docs/index.html`: animated project website (GSAP scroll animations, live Dijkstra route, step-by-step walkthrough).
+* `docs/index.html`: animated project website with a scroll-guided story: Lenis smooth scrolling, a Vanta.js network background, GSAP scroll animations, a pinned guided tour that walks the route as you scroll, cursor lighting and spotlight cards.
 * `docs/planner.html`: the interactive planner (2D map + 3D/VR view).
 
-GSAP and three.js are bundled in `docs/vendor/`, so the site works offline.
+GSAP, Lenis, Vanta.js and three.js are bundled in `docs/vendor/`, so the site works offline (fonts load from Google Fonts when online).
 
 ### Sample output
 

@@ -9,76 +9,152 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/lenis.css">
 <style>
   :root {
-    --bg:#08121c; --bg2:#0d1b29; --panel:#112233; --line:#1e3346; --ink:#eaf1f7; --muted:#8ea3b6;
-    --orange:#ff8a3d; --blue:#4ea8de; --teal:#2ec4b6; --red:#ef5b5b; --green:#3ccf8e;
+    --bg:#060e17; --bg2:#0b1724; --panel:#0e1d2c; --line:#1b3044; --ink:#eef3f8; --muted:#8ea3b6;
+    --orange:#ff8a3d; --amber:#ffc27a; --blue:#4ea8de; --teal:#2ec4b6; --red:#ef5b5b; --green:#3ccf8e;
     --display:"Space Grotesk", system-ui, sans-serif; --body:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { box-sizing:border-box; margin:0; }
-  html { scroll-behavior:smooth; }
-  body { background:var(--bg); color:var(--ink); font:16px/1.6 var(--body); overflow-x:hidden; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.6 var(--body); overflow-x:clip; }
   a { color:inherit; }
-  .wrap { width:min(1180px, 92vw); margin:0 auto; }
-  section { position:relative; padding:120px 0; }
-  .eyebrow { font:600 12px/1 var(--display); letter-spacing:.18em; text-transform:uppercase; color:var(--orange); margin-bottom:18px; }
-  h2 { font:700 clamp(32px, 4.4vw, 54px)/1.06 var(--display); letter-spacing:-.02em; max-width:16ch; }
+  ::selection { background:#ff8a3d55; }
+  .wrap { width:min(1180px, 90vw); margin:0 auto; }
+  section { position:relative; padding:130px 0; }
+  .eyebrow { font:600 12px/1 var(--display); letter-spacing:.2em; text-transform:uppercase; color:var(--orange); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+  .eyebrow::before { content:""; width:22px; height:1px; background:var(--orange); }
+  h2 { font:700 clamp(34px, 4.6vw, 58px)/1.04 var(--display); letter-spacing:-.025em; max-width:16ch; }
   h2 em { font-style:normal; color:var(--orange); }
-  .lead { color:var(--muted); font-size:18px; max-width:56ch; margin-top:18px; }
+  .lead { color:var(--muted); font-size:18px; max-width:56ch; margin-top:20px; }
 
-  /* progress + nav */
-  #progress { position:fixed; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--orange),var(--teal)); transform-origin:0 50%; transform:scaleX(0); z-index:60; }
-  nav { position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:50; display:flex; align-items:center; gap:28px;
-        padding:10px 12px 10px 22px; border:1px solid #ffffff14; border-radius:999px; background:#0b1724b8; backdrop-filter:blur(14px); }
+  /* ---------- lighting layers ---------- */
+  #spot { position:fixed; inset:0; pointer-events:none; z-index:3; mix-blend-mode:soft-light;
+          background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%), #ffb36b55, transparent 60%); }
+  #grain { position:fixed; inset:-50%; pointer-events:none; z-index:4; opacity:.06;
+           background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  #sparks { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:90; }
+  #cursor { position:fixed; left:0; top:0; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; border:1.5px solid #ff8a3daa;
+            pointer-events:none; z-index:95; mix-blend-mode:screen; transition:width .25s, height .25s, margin .25s, background .25s; }
+  #cursor.big { width:70px; height:70px; margin:-35px 0 0 -35px; background:#ff8a3d1f; }
+  @media (hover:none) { #cursor, #spot { display:none; } }
+
+  /* ---------- preloader ---------- */
+  #loader { position:fixed; inset:0; z-index:200; background:var(--bg); display:grid; place-items:center; }
+  #loader .ld { text-align:center; }
+  #loader b { font:700 clamp(28px,4vw,44px) var(--display); letter-spacing:-.02em; display:block; }
+  #loader span { color:var(--muted); font-size:13px; letter-spacing:.2em; text-transform:uppercase; }
+  #loader .bar { width:220px; height:2px; background:var(--line); margin:22px auto 0; overflow:hidden; border-radius:2px; }
+  #loader .bar i { display:block; height:100%; width:100%; background:linear-gradient(90deg,var(--orange),var(--amber)); transform-origin:0 50%; transform:scaleX(0); }
+
+  /* ---------- top bar + guide ---------- */
+  #progress { position:fixed; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--orange),var(--amber),var(--teal)); transform-origin:0 50%; transform:scaleX(0); z-index:60; }
+  nav { position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:50; display:flex; align-items:center; gap:26px;
+        padding:9px 10px 9px 20px; border:1px solid #ffffff17; border-radius:999px; background:#08131fb3; backdrop-filter:blur(16px) saturate(140%); }
   nav .brand { font:700 15px var(--display); display:flex; gap:9px; align-items:center; white-space:nowrap; }
-  nav .brand i { width:10px; height:10px; border-radius:50%; background:var(--orange); box-shadow:0 0 14px var(--orange); }
-  nav .links { display:flex; gap:22px; font-size:14px; color:var(--muted); }
+  nav .brand i { width:10px; height:10px; border-radius:50%; background:var(--orange); box-shadow:0 0 16px var(--orange); }
+  nav .links { display:flex; gap:20px; font-size:14px; color:var(--muted); }
   nav .links a { text-decoration:none; transition:color .2s; } nav .links a:hover { color:var(--ink); }
-  .btn { display:inline-flex; align-items:center; gap:10px; padding:13px 22px; border-radius:999px; font:600 15px var(--display);
-         text-decoration:none; border:1px solid transparent; cursor:pointer; will-change:transform; }
-  .btn.primary { background:var(--orange); color:#1b0e04; box-shadow:0 10px 40px -10px #ff8a3d99; }
-  .btn.ghost { border-color:#ffffff26; color:var(--ink); background:#ffffff08; }
+  .btn { position:relative; display:inline-flex; align-items:center; gap:10px; padding:14px 24px; border-radius:999px; font:600 15px var(--display);
+         text-decoration:none; border:1px solid transparent; cursor:pointer; white-space:nowrap; overflow:hidden; isolation:isolate; }
+  .btn.primary { background:var(--orange); color:#1b0e04; box-shadow:0 12px 44px -10px #ff8a3daa; }
+  .btn.primary::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(110deg,transparent 30%,#ffffff88 50%,transparent 70%); transform:translateX(-120%); transition:transform .7s; }
+  .btn.primary:hover::after { transform:translateX(120%); }
+  .btn.ghost { border-color:#ffffff2a; color:var(--ink); background:#ffffff0a; backdrop-filter:blur(8px); }
   .btn.small { padding:9px 16px; font-size:13px; }
   .btn svg { width:16px; height:16px; }
 
-  /* hero */
-  #hero { min-height:100vh; padding:150px 0 80px; display:flex; align-items:center; overflow:hidden; }
-  .bg-grid { position:absolute; inset:0; background-image:radial-gradient(#ffffff12 1px, transparent 1px); background-size:28px 28px;
-             mask-image:radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%); pointer-events:none; }
-  .blob { position:absolute; border-radius:50%; filter:blur(80px); opacity:.45; pointer-events:none; }
-  .blob.a { width:520px; height:520px; background:#ff8a3d55; top:-120px; right:-80px; }
-  .blob.b { width:460px; height:460px; background:#2ec4b644; bottom:-160px; left:-120px; }
-  .hero-grid { display:grid; grid-template-columns: 1fr 1.15fr; gap:40px; align-items:center; position:relative; }
-  .hero-title { font:700 clamp(42px, 6.2vw, 84px)/1.0 var(--display); letter-spacing:-.035em; }
-  .hero-title .w { display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.06em; }
+  #rail { position:fixed; right:26px; top:50%; transform:translateY(-50%); z-index:40; display:flex; flex-direction:column; gap:14px; }
+  #rail a { display:flex; align-items:center; justify-content:flex-end; gap:12px; text-decoration:none; font:500 12px var(--display); color:transparent; transition:color .3s; }
+  #rail a i { width:9px; height:9px; border-radius:50%; border:1.5px solid #ffffff55; transition:all .3s; flex:none; }
+  #rail a:hover { color:var(--muted); }
+  #rail a.on { color:var(--ink); } #rail a.on i { background:var(--orange); border-color:var(--orange); box-shadow:0 0 12px var(--orange); transform:scale(1.25); }
+  #rail a.done i { background:#ff8a3d66; border-color:#ff8a3d66; }
+  #guide { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:45; display:flex; align-items:center; gap:14px;
+           padding:10px 12px 10px 18px; border-radius:999px; background:#08131fd9; border:1px solid #ffffff17; backdrop-filter:blur(14px);
+           font-size:13.5px; box-shadow:0 20px 60px -20px #000; max-width:92vw; }
+  #guide .num { font:700 12px var(--display); color:var(--orange); letter-spacing:.08em; white-space:nowrap; }
+  #guide .txt { color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #guide .txt span { color:var(--muted); }
+  #guide button { border:none; background:#ffffff12; color:var(--ink); border-radius:999px; width:34px; height:34px; display:grid; place-items:center; cursor:pointer; flex:none; transition:background .2s; }
+  #guide button:hover { background:var(--orange); color:#1b0e04; }
+  #guide svg { width:16px; height:16px; }
+
+  /* ---------- hero ---------- */
+  #hero { min-height:100vh; padding:150px 0 90px; display:flex; align-items:center; overflow:hidden; }
+  #vanta { position:absolute; inset:0; z-index:0; }
+  #hero::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+                 background:radial-gradient(ellipse at 30% 50%, #060e17ee 20%, #060e1799 55%, #060e1733 80%), linear-gradient(180deg, transparent 70%, var(--bg)); }
+  .hero-grid { display:grid; grid-template-columns: 1fr 1.1fr; gap:44px; align-items:center; position:relative; z-index:2; }
+  .hero-title { font:700 clamp(46px, 6.6vw, 92px)/.98 var(--display); letter-spacing:-.04em; }
+  .hero-title .w { display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.08em; }
   .hero-title .c { display:inline-block; }
-  .hero-title .accent { color:var(--orange); }
-  .hero-sub { color:var(--muted); font-size:19px; margin:26px 0 34px; max-width:46ch; }
+  .shiny .c { background:linear-gradient(110deg, var(--orange) 35%, #fff2e2 50%, var(--orange) 65%); background-size:500% 100%; background-attachment:fixed;
+              -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 4.5s linear infinite; }
+  .shiny { color:var(--orange); }
+  @keyframes shine { from { background-position:150% 0; } to { background-position:-100% 0; } }
+  .hero-sub { color:#b4c3d1; font-size:19px; margin:26px 0 34px; max-width:46ch; }
   .hero-ctas { display:flex; gap:14px; flex-wrap:wrap; }
   .chip-row { display:flex; gap:10px; margin-top:34px; flex-wrap:wrap; }
-  .chip { font-size:12.5px; color:var(--muted); padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:#0f1f2e; }
-  .map-card { position:relative; border-radius:24px; padding:18px; background:linear-gradient(180deg,#10202f,#0b1724); border:1px solid #ffffff12;
-              box-shadow:0 40px 120px -40px #000, inset 0 1px 0 #ffffff10; }
+  .chip { font-size:12.5px; color:#a9bacb; padding:6px 12px; border-radius:999px; border:1px solid #ffffff1a; background:#0b1825aa; backdrop-filter:blur(6px); }
+  .map-card { position:relative; border-radius:24px; padding:18px; background:linear-gradient(180deg,#0f1f2fcc,#0a1622e6); border:1px solid #ffffff14;
+              box-shadow:0 40px 120px -40px #000, inset 0 1px 0 #ffffff12; backdrop-filter:blur(10px); }
   .map-card .bar { display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:var(--muted); padding:2px 6px 10px; }
   .map-card .bar b { color:var(--ink); font-weight:600; }
-  .live { display:inline-flex; align-items:center; gap:7px; } .live i { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); }
-  .route-pill { position:relative; margin:6px 6px 2px; display:inline-flex; gap:16px; padding:10px 16px; border-radius:14px; background:#08121ccc;
-                border:1px solid #ffffff14; backdrop-filter:blur(8px); font-size:13px; }
+  .live { display:inline-flex; align-items:center; gap:7px; } .live i { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); animation:pulse 1.6s infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  .route-pill { display:inline-flex; gap:18px; margin:6px 6px 2px; padding:10px 16px; border-radius:14px; background:#060e17cc; border:1px solid #ffffff14; font-size:13px; }
   .route-pill b { font:700 20px var(--display); display:block; line-height:1.1; }
   .route-pill span { color:var(--muted); font-size:11.5px; }
+  .scroll-cue { position:absolute; left:50%; bottom:90px; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--muted); font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
+  .mouse { width:24px; height:38px; border:1.5px solid #ffffff55; border-radius:14px; position:relative; }
+  .mouse i { position:absolute; left:50%; top:7px; width:3px; height:8px; margin-left:-1.5px; border-radius:2px; background:var(--orange); animation:wheel 1.6s infinite; }
+  @keyframes wheel { 0% { opacity:0; transform:translateY(-3px); } 30% { opacity:1; } 100% { opacity:0; transform:translateY(12px); } }
   svg text { font-family:var(--body); }
 
-  /* stats */
-  #stats { padding:40px 0 100px; }
-  .stats { display:grid; grid-template-columns:repeat(6, 1fr); border:1px solid var(--line); border-radius:22px; overflow:hidden; background:#0c1926; }
-  .stat { padding:30px 22px; border-right:1px solid var(--line); }
-  .stat:last-child { border-right:none; }
-  .stat b { display:block; font:700 clamp(30px,3.4vw,44px)/1 var(--display); letter-spacing:-.02em; }
+  /* ---------- statement (scroll reveal) ---------- */
+  #idea { padding:170px 0; }
+  .reveal-text { font:600 clamp(30px, 4.4vw, 60px)/1.18 var(--display); letter-spacing:-.025em; max-width:22ch; }
+  .reveal-text .rw { display:inline-block; opacity:.12; filter:blur(6px); }
+  .reveal-text .hl .rw, .reveal-text .hl { color:var(--orange); }
+
+  /* ---------- spotlight cards ---------- */
+  .stats { display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; }
+  .spot-card { position:relative; border-radius:20px; background:var(--panel); border:1px solid var(--line); overflow:hidden; isolation:isolate; }
+  .spot-card::before { content:""; position:absolute; inset:0; z-index:-1; opacity:0; transition:opacity .35s;
+                       background:radial-gradient(360px circle at var(--x,50%) var(--y,50%), #ff8a3d26, transparent 60%); }
+  .spot-card::after { content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none; opacity:0; transition:opacity .35s;
+                      background:radial-gradient(240px circle at var(--x,50%) var(--y,50%), #ff8a3dcc, transparent 60%);
+                      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+  .spot-card:hover::before, .spot-card:hover::after { opacity:1; }
+  .stat { padding:28px 20px; }
+  .stat b { display:block; font:700 clamp(30px,3.2vw,44px)/1 var(--display); letter-spacing:-.02em; }
   .stat span { color:var(--muted); font-size:13px; display:block; margin-top:10px; }
 
-  /* dijkstra pin */
+  /* ---------- guided tour (pinned) ---------- */
+  #tour { padding:0; }
+  .tour { min-height:100vh; display:grid; grid-template-columns:1.25fr .75fr; gap:22px 40px; align-content:center; align-items:center; padding:90px 0 80px; }
+  .tour-head { grid-column:1 / -1; display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; }
+  .tour-head h2 { max-width:20ch; font-size:clamp(30px,3.6vw,46px); }
+  .tour-steps { list-style:none; padding:0; display:grid; gap:6px; counter-reset:s; }
+  .tour-steps li { position:relative; padding:10px 14px 10px 50px; border-radius:14px; border:1px solid transparent; color:var(--muted); font-size:14px; transition:all .35s; line-height:1.4; }
+  .tour-steps li::before { counter-increment:s; content:counter(s); position:absolute; left:12px; top:11px; width:26px; height:26px; border-radius:50%;
+                           display:grid; place-items:center; font:700 12px var(--display); border:1.5px solid #ffffff33; color:var(--muted); transition:all .35s; }
+  .tour-steps li b { display:block; color:inherit; font-weight:600; }
+  .tour-steps li small { font-size:12px; opacity:.8; }
+  .tour-steps li.done { color:#c9d6e2; } .tour-steps li.done::before { background:#ff8a3d33; border-color:#ff8a3d88; color:var(--ink); }
+  .tour-steps li.on { color:var(--ink); background:#ff8a3d14; border-color:#ff8a3d55; box-shadow:0 0 40px -12px #ff8a3d88; }
+  .tour-steps li.on::before { background:var(--orange); border-color:var(--orange); color:#1b0e04; }
+  .tour-meter { display:flex; gap:26px; margin-bottom:16px; }
+  .tour-meter b { font:700 32px/1 var(--display); display:block; font-variant-numeric:tabular-nums; }
+  .tour-meter span { font-size:12px; color:var(--muted); }
+  .seg-toggle { display:inline-flex; padding:4px; border-radius:999px; background:#0e1d2c; border:1px solid var(--line); }
+  .seg-toggle button { border:none; background:transparent; color:var(--muted); font:600 13px var(--display); padding:8px 16px; border-radius:999px; cursor:pointer; transition:all .25s; }
+  .seg-toggle button.on { background:var(--orange); color:#1b0e04; }
+
+  /* ---------- dijkstra pin ---------- */
   #how { padding:0; }
-  .pin { min-height:100vh; display:grid; grid-template-columns: .9fr 1.1fr; gap:50px; align-items:center; }
+  .pin { min-height:100vh; display:grid; grid-template-columns:.9fr 1.1fr; gap:50px; align-items:center; }
   .steps { position:relative; height:190px; margin-top:34px; }
   .step { position:absolute; inset:0; opacity:0; }
   .step:first-child { opacity:1; }
@@ -86,16 +162,15 @@
   .step h3 { font:600 24px/1.25 var(--display); margin:8px 0 10px; }
   .step p { color:var(--muted); max-width:44ch; }
   .dots { display:flex; gap:8px; margin-top:8px; } .dots i { width:26px; height:4px; border-radius:4px; background:var(--line); }
-  .dots i.on { background:var(--orange); }
-  .toy { background:#0c1926; border:1px solid var(--line); border-radius:24px; padding:22px; }
-  .code { margin-top:18px; font:13px/1.65 ui-monospace, Consolas, monospace; color:#b9c8d6; background:#08121c; border:1px solid var(--line);
+  .toy { padding:22px; }
+  .code { margin-top:18px; font:13px/1.65 ui-monospace, Consolas, monospace; color:#b9c8d6; background:#060e17; border:1px solid var(--line);
           border-radius:14px; padding:16px 18px; white-space:pre; overflow-x:auto; }
-  .code .k { color:var(--orange); } .code .c { color:#5f778c; }
+  .code .k { color:var(--orange); } .code .cm { color:#5f778c; }
 
-  /* access */
-  .split { display:grid; grid-template-columns: 1fr 1.35fr; gap:50px; align-items:center; }
+  /* ---------- access ---------- */
+  .split { display:grid; grid-template-columns:1fr 1.35fr; gap:50px; align-items:center; }
   .compare { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:34px; }
-  .cmp { border-radius:18px; padding:20px; background:#0c1926; border:1px solid var(--line); }
+  .cmp { padding:20px; }
   .cmp b { font:700 40px/1 var(--display); display:block; }
   .cmp > span { color:var(--muted); font-size:13.5px; }
   .cmp b span { font:inherit; color:inherit; }
@@ -103,93 +178,107 @@
   .legend { display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:14px; }
   .legend i { display:inline-block; width:18px; height:3px; vertical-align:middle; margin-right:6px; border-radius:2px; }
 
-  /* findings */
-  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:50px; }
-  .card { border-radius:20px; padding:26px 22px; background:linear-gradient(180deg,#10212f,#0b1825); border:1px solid var(--line); position:relative; overflow:hidden; }
-  .card .ico { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:#ff8a3d1c; color:var(--orange); margin-bottom:18px; }
+  /* ---------- findings ---------- */
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:50px; perspective:1000px; }
+  .card { padding:28px 22px; transform-style:preserve-3d; }
+  .card .ico { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:#ff8a3d1c; color:var(--orange); margin-bottom:18px; box-shadow:0 0 30px -8px #ff8a3d88; }
   .card .ico svg { width:22px; height:22px; }
   .card b { font:700 30px/1 var(--display); display:block; margin-bottom:10px; }
   .card p { color:var(--muted); font-size:14.5px; }
 
-  /* perf */
+  /* ---------- speed ---------- */
   .bars { margin-top:40px; display:grid; gap:26px; }
-  .bar-group h4 { font:600 14px var(--display); color:var(--muted); margin-bottom:10px; letter-spacing:.04em; }
+  .bar-group h4 { font:600 13px var(--display); color:var(--muted); margin-bottom:10px; letter-spacing:.1em; }
   .bar-row { display:grid; grid-template-columns:150px 1fr 90px; gap:14px; align-items:center; margin:8px 0; font-size:14px; }
   .bar-track { height:16px; border-radius:10px; background:#0f2132; overflow:hidden; }
   .bar-fill { height:100%; border-radius:10px; transform-origin:0 50%; }
-  .bar-fill.heap { background:linear-gradient(90deg,var(--blue),var(--teal)); }
-  .bar-fill.arr { background:linear-gradient(90deg,#ff8a3d,#ef5b5b); }
+  .bar-fill.heap { background:linear-gradient(90deg,var(--blue),var(--teal)); box-shadow:0 0 18px #2ec4b688; }
+  .bar-fill.arr { background:linear-gradient(90deg,#ff8a3d,#ef5b5b); box-shadow:0 0 18px #ef5b5b88; }
   .bar-row .v { text-align:right; font-variant-numeric:tabular-nums; }
-  .big-x { font:700 clamp(80px, 12vw, 160px)/.9 var(--display); letter-spacing:-.05em;
-           background:linear-gradient(120deg,var(--orange),#ffd29c); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .big-x { font:700 clamp(90px, 13vw, 180px)/.9 var(--display); letter-spacing:-.05em;
+           background:linear-gradient(120deg,var(--orange),#ffe0b8); -webkit-background-clip:text; background-clip:text; color:transparent;
+           filter:drop-shadow(0 0 40px #ff8a3d55); }
 
-  /* 3d */
-  .shot { border-radius:24px; overflow:hidden; border:1px solid #ffffff14; box-shadow:0 50px 120px -50px #000; transform-origin:50% 100%; }
+  /* ---------- 3d ---------- */
+  .shot { border-radius:24px; overflow:hidden; border:1px solid #ffffff14; box-shadow:0 60px 140px -50px #000, 0 0 80px -30px #ff8a3d66; transform-origin:50% 100%; }
   .shot img { display:block; width:100%; height:auto; }
   .feature-list { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; }
-  .feature-list div { padding:18px; border-radius:16px; border:1px solid var(--line); background:#0c1926; font-size:14.5px; color:var(--muted); }
+  .feature-list > div { padding:18px; font-size:14.5px; color:var(--muted); }
   .feature-list b { display:block; color:var(--ink); font:600 16px var(--display); margin-bottom:4px; }
 
-  /* deliverables */
+  /* ---------- deliverables ---------- */
   .deliv { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px; }
-  .deliv a { display:block; text-decoration:none; padding:26px; border-radius:20px; border:1px solid var(--line); background:#0c1926; transition:border-color .25s, transform .25s; }
-  .deliv a:hover { border-color:#ff8a3d88; transform:translateY(-4px); }
+  .deliv a { display:block; text-decoration:none; padding:26px; transition:transform .3s; }
+  .deliv a:hover { transform:translateY(-4px); }
   .deliv b { font:600 20px var(--display); display:block; margin:6px 0; }
   .deliv span { color:var(--muted); font-size:14px; }
   .deliv small { color:var(--orange); font:600 12px var(--display); letter-spacing:.12em; text-transform:uppercase; }
-  .team { margin-top:60px; display:flex; gap:14px; flex-wrap:wrap; }
-  .member { display:flex; gap:12px; align-items:center; padding:12px 18px 12px 12px; border-radius:999px; border:1px solid var(--line); background:#0c1926; }
+  .team { margin-top:44px; display:flex; gap:14px; flex-wrap:wrap; }
+  .member { display:flex; gap:12px; align-items:center; padding:12px 18px 12px 12px; border-radius:999px; border:1px solid var(--line); background:var(--panel); }
   .member i { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font:700 14px var(--display); font-style:normal; background:var(--orange); color:#1b0e04; }
   .member span { font-size:13px; color:var(--muted); display:block; line-height:1.3; } .member b { font-size:14.5px; }
 
-  /* cta */
-  #cta { text-align:center; padding:140px 0 120px; overflow:hidden; }
-  #cta h2 { margin:0 auto; max-width:18ch; }
-  #cta .hero-ctas { justify-content:center; margin-top:34px; }
-  footer { border-top:1px solid var(--line); padding:30px 0; color:var(--muted); font-size:13.5px; }
+  /* ---------- cta (aurora) ---------- */
+  #cta { text-align:center; padding:170px 0 150px; overflow:hidden; }
+  .aurora { position:absolute; inset:-20%; z-index:0; filter:blur(90px); opacity:.5; pointer-events:none; -webkit-mask-image:linear-gradient(transparent 12%, #000 38%, #000 70%, transparent 92%); mask-image:linear-gradient(transparent 12%, #000 38%, #000 70%, transparent 92%); }
+  .aurora i { position:absolute; border-radius:50%; mix-blend-mode:screen; }
+  .aurora i:nth-child(1) { width:55%; height:55%; left:5%; top:25%; background:#ff8a3d; }
+  .aurora i:nth-child(2) { width:45%; height:50%; right:8%; top:15%; background:#2ec4b6; }
+  .aurora i:nth-child(3) { width:40%; height:45%; left:35%; bottom:5%; background:#4e6bde; }
+  #cta .wrap { position:relative; z-index:2; }
+  #cta h2 { margin:0 auto; max-width:18ch; font-size:clamp(40px,6vw,80px); }
+  #cta .hero-ctas { justify-content:center; margin-top:38px; }
+  footer { border-top:1px solid var(--line); padding:30px 0 100px; color:var(--muted); font-size:13.5px; }
   footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
 
-  .hero-grid > *, .pin > *, .split > * { min-width:0; }
-  .btn { white-space:nowrap; }
-  body { overflow-x:clip; }
+  .hero-grid > *, .pin > *, .split > *, .tour > * { min-width:0; }
+  @media (max-width: 1180px) { #rail { display:none; } }
   @media (max-width: 960px) {
     nav .links { display:none; }
-    .hero-grid, .pin, .split { grid-template-columns:1fr; }
-    .stats { grid-template-columns:repeat(3,1fr); } .stat:nth-child(3) { border-right:none; } .stat:nth-child(-n+3) { border-bottom:1px solid var(--line); }
+    .hero-grid, .pin, .split, .tour { grid-template-columns:1fr; }
+    .stats { grid-template-columns:repeat(3,1fr); }
     .cards { grid-template-columns:1fr 1fr; } .deliv, .feature-list { grid-template-columns:1fr; }
     .pin { padding:100px 0 40px; }
+    .tour { padding:80px 0 70px; gap:14px; }
+    .tour-steps li { padding:6px 10px 6px 44px; font-size:12.5px; } .tour-steps li::before { top:6px; width:24px; height:24px; } .tour-steps li small { display:none; }
+    .tour-meter b { font-size:24px; }
     .bar-row { grid-template-columns:96px 1fr 64px; font-size:13px; }
     .code { font-size:11.5px; }
-    nav { gap:14px; }
+    #guide .txt span { display:none; }
+    .scroll-cue { display:none; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  @media (prefers-reduced-motion: reduce) { .shiny .c { animation:none; } .reveal-text .rw { opacity:1; filter:none; } }
 </style>
 </head>
 <body>
+<div id="loader"><div class="ld"><span>Alliance University</span><b>Virtual Campus Tour Planner</b><div class="bar"><i></i></div></div></div>
 <div id="progress"></div>
+<div id="spot"></div><div id="grain"></div><canvas id="sparks"></canvas><div id="cursor"></div>
 
 <nav>
   <div class="brand"><i></i>Campus Planner</div>
-  <div class="links">
-    <a href="#how">How it works</a><a href="#access">Step-free</a><a href="#findings">Findings</a><a href="#speed">Speed</a><a href="#three">3D</a>
-  </div>
+  <div class="links"><a href="#tour" data-goto="#tour">Tour</a><a href="#how" data-goto="#how">Dijkstra</a><a href="#access" data-goto="#access">Step-free</a><a href="#findings" data-goto="#findings">Findings</a><a href="#three" data-goto="#three">3D</a></div>
   <a class="btn primary small magnetic" href="planner.html">Launch planner</a>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="bg-grid"></div><div class="blob a"></div><div class="blob b"></div>
+<div id="rail"></div>
+<div id="guide"><span class="num" id="gNum">01 / 10</span><span class="txt" id="gTxt">Welcome <span>· scroll to begin the tour</span></span>
+  <button id="gNext" aria-label="Next chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
+
+<!-- 01 HERO -->
+<section id="hero" data-chapter="Welcome" data-hint="scroll to begin the tour">
+  <div id="vanta"></div>
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow reveal">Alliance University · DSA II + AR/VR</div>
-      <h1 class="hero-title" id="heroTitle">Find your way around <span class="accent">campus.</span></h1>
-      <p class="hero-sub reveal">The Central Campus as a weighted graph. Dijkstra's algorithm finds the shortest route between any two places, a step-free route for wheelchair users, and the order of stops for a full campus tour.</p>
-      <div class="hero-ctas reveal">
+      <div class="eyebrow h-reveal">Alliance University · DSA II + AR/VR</div>
+      <h1 class="hero-title" id="heroTitle">Find your way around <span class="shiny">campus.</span></h1>
+      <p class="hero-sub h-reveal">The Central Campus as a living graph. Dijkstra's algorithm finds the shortest route between any two places, a step-free route for wheelchair users, and the best order for a full campus tour.</p>
+      <div class="hero-ctas h-reveal">
         <a class="btn primary magnetic" href="planner.html">Open the planner
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost magnetic" href="https://github.com/varunkarthickpro/VirtualCampusPlanner">View on GitHub</a>
+        <a class="btn ghost magnetic" href="#tour" data-goto="#tour">Take the guided tour</a>
       </div>
-      <div class="chip-row reveal"><span class="chip">Python</span><span class="chip">Dijkstra + min-heap</span><span class="chip">three.js 3D</span><span class="chip">GSAP</span><span class="chip">24 tests</span></div>
+      <div class="chip-row h-reveal"><span class="chip">Python</span><span class="chip">Dijkstra + min-heap</span><span class="chip">three.js 3D</span><span class="chip">GSAP · Lenis · Vanta</span><span class="chip">24 tests</span></div>
     </div>
     <div class="map-card" id="heroCard">
       <div class="bar"><span class="live"><i></i>Live route</span><span><b>Main Gate</b> &rarr; <b>AR/VR Lab</b>, 3rd floor</span></div>
@@ -197,24 +286,51 @@
       <div class="route-pill"><div><b id="heroDist">0 m</b><span>shortest</span></div><div><b id="heroTime">0 min</b><span>walking</span></div><div><b>6</b><span>segments</span></div></div>
     </div>
   </div>
+  <div class="scroll-cue"><div class="mouse"><i></i></div>Scroll</div>
 </section>
 
-<!-- STATS -->
-<section id="stats">
+<!-- 02 IDEA -->
+<section id="idea" data-chapter="The idea" data-hint="watch the words light up">
+  <div class="wrap">
+    <div class="eyebrow">The idea</div>
+    <p class="reveal-text" id="revealText">Every place on campus is a <span class="hl">node.</span> Every path between them is an <span class="hl">edge</span> with a length. Dijkstra's algorithm finds the <span class="hl">shortest way</span> through them, in under a millisecond.</p>
+  </div>
+</section>
+
+<!-- 03 STATS -->
+<section id="stats" data-chapter="By the numbers" data-hint="hover the cards to light them up" style="padding-top:20px">
   <div class="wrap">
     <div class="stats">
-      <div class="stat"><b data-count="27">0</b><span>nodes on the map</span></div>
-      <div class="stat"><b data-count="46">0</b><span>two-way paths</span></div>
-      <div class="stat"><b data-count="4.76" data-dec="2">0</b><span>km of walkways</span></div>
-      <div class="stat"><b data-count="231">0</b><span>place pairs analysed</span></div>
-      <div class="stat"><b data-count="46" data-suffix="×">0</b><span>faster with a heap</span></div>
-      <div class="stat"><b data-count="24">0</b><span>automated tests</span></div>
+      <div class="spot-card stat"><b data-count="27">0</b><span>nodes on the map</span></div>
+      <div class="spot-card stat"><b data-count="46">0</b><span>two-way paths</span></div>
+      <div class="spot-card stat"><b data-count="4.76" data-dec="2">0</b><span>km of walkways</span></div>
+      <div class="spot-card stat"><b data-count="231">0</b><span>place pairs analysed</span></div>
+      <div class="spot-card stat"><b data-count="46" data-suffix="×">0</b><span>faster with a heap</span></div>
+      <div class="spot-card stat"><b data-count="24">0</b><span>automated tests</span></div>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS (pinned) -->
-<section id="how">
+<!-- 04 GUIDED TOUR (pinned, scroll walks the route) -->
+<section id="tour" data-chapter="Guided tour" data-hint="keep scrolling to walk the route">
+  <div class="wrap tour">
+    <div class="tour-head">
+      <div>
+        <div class="eyebrow">Guided tour</div>
+        <h2>Scroll to walk from the <em>Main Gate</em> to the AR/VR Lab.</h2>
+      </div>
+      <div class="seg-toggle" id="tourMode"><button class="on" data-acc="0">Shortest</button><button data-acc="1">Step-free</button></div>
+    </div>
+    <div class="map-card"><svg id="tourMap" viewBox="0 0 800 420" width="100%"></svg></div>
+    <div>
+      <div class="tour-meter"><div><b id="tMeters">0 m</b><span>walked</span></div><div><b id="tTotal">479 m</b><span>total</span></div><div><b id="tTime">0:00</b><span>walking time</span></div></div>
+      <ol class="tour-steps" id="tourSteps"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 05 HOW IT WORKS (pinned) -->
+<section id="how" data-chapter="How Dijkstra works" data-hint="scroll through the five steps">
   <div class="wrap pin">
     <div>
       <div class="eyebrow">How it works</div>
@@ -226,31 +342,31 @@
         <div class="step"><div class="n">STEP 4</div><h3>Block A (10), then the Lab (13)</h3><p>The destination is settled, so we stop early. There is no need to explore the rest of the map.</p></div>
         <div class="step"><div class="n">STEP 5</div><h3>Follow prev[] back</h3><p>Gate &rarr; Plaza &rarr; Block A &rarr; Lab: 13 units. On the real campus this runs in 0.04 ms, in O((V + E) log V) time.</p></div>
       </div>
-      <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="dots" id="dots"><i style="background:#ff8a3d"></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <div class="toy">
+    <div class="spot-card toy">
       <svg id="toy" viewBox="0 0 560 300" width="100%"></svg>
-      <div class="code"><span class="k">while</span> heap:
-    d, u = heappop(heap)          <span class="c"># closest unsettled place</span>
+      <div class="code" data-lenis-prevent><span class="k">while</span> heap:
+    d, u = heappop(heap)          <span class="cm"># closest unsettled place</span>
     <span class="k">if</span> u == target: <span class="k">break</span>
     <span class="k">for</span> v, w <span class="k">in</span> adj[u]:
-        <span class="k">if</span> d + w &lt; dist[v]:         <span class="c"># a shorter way to v</span>
+        <span class="k">if</span> d + w &lt; dist[v]:         <span class="cm"># a shorter way to v</span>
             dist[v], prev[v] = d + w, u
             heappush(heap, (d + w, v))</div>
     </div>
   </div>
 </section>
 
-<!-- ACCESSIBILITY -->
-<section id="access">
+<!-- 06 ACCESSIBILITY -->
+<section id="access" data-chapter="Step-free routing" data-hint="the routes draw as you scroll">
   <div class="wrap split">
     <div>
       <div class="eyebrow">Step-free routing</div>
       <h2>The same algorithm, <em>without the stairs.</em></h2>
       <p class="lead">Leave out every stairs edge and run Dijkstra again. Every place is still reachable, but 74 of 231 trips (32%) get longer. The worst is the Amphitheatre to the Library.</p>
       <div class="compare">
-        <div class="cmp blue"><b><span data-count="180">0</span> m</b><span>shortest, using the library steps</span></div>
-        <div class="cmp orange"><b><span data-count="376">0</span> m</b><span>step-free, via the ramp beside Parking</span></div>
+        <div class="spot-card cmp blue"><b><span data-count="180">0</span> m</b><span>shortest, using the library steps</span></div>
+        <div class="spot-card cmp orange"><b><span data-count="376">0</span> m</b><span>step-free, via the ramp beside Parking</span></div>
       </div>
       <div class="legend"><span><i style="background:var(--blue)"></i>shortest</span><span><i style="background:var(--orange)"></i>step-free</span><span><i style="background:var(--red)"></i>steps</span><span><i style="background:var(--green)"></i>ramp / lift</span></div>
     </div>
@@ -258,22 +374,22 @@
   </div>
 </section>
 
-<!-- FINDINGS -->
-<section id="findings">
+<!-- 07 FINDINGS -->
+<section id="findings" data-chapter="Findings" data-hint="four things the campus should know">
   <div class="wrap">
     <div class="eyebrow">What the analysis found</div>
     <h2>Four things the campus <em>should know.</em></h2>
     <div class="cards">
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><b>Block A</b><p>The busiest point: it sits on 82 of 231 shortest routes. The best spot for signboards and a help desk.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg></div><b>+31 m</b><p>The average extra walk on a step-free detour. Ramps at the Library and Amphitheatre steps would fix most of them.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h7l2-4 2 8 2-4h5"/></svg></div><b>0 bridges</b><p>No single closed path cuts the campus in two. Closing Block A to the North Walkway costs 43 m per trip.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><b>91 pairs</b><p>Where the fewest-segments route (BFS) is longer in metres, by up to 226 m. Weights matter.</p></div>
+      <div class="spot-card card tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><b>Block A</b><p>The busiest point: it sits on 82 of 231 shortest routes. The best spot for signboards and a help desk.</p></div>
+      <div class="spot-card card tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg></div><b>+31 m</b><p>The average extra walk on a step-free detour. Ramps at the Library and Amphitheatre steps would fix most of them.</p></div>
+      <div class="spot-card card tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h7l2-4 2 8 2-4h5"/></svg></div><b>0 bridges</b><p>No single closed path cuts the campus in two. Closing Block A to the North Walkway costs 43 m per trip.</p></div>
+      <div class="spot-card card tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><b>91 pairs</b><p>Where the fewest-segments route (BFS) is longer in metres, by up to 226 m. Weights matter.</p></div>
     </div>
   </div>
 </section>
 
-<!-- SPEED -->
-<section id="speed">
+<!-- 08 SPEED -->
+<section id="speed" data-chapter="Performance" data-hint="watch the bars race">
   <div class="wrap split">
     <div>
       <div class="eyebrow">Performance</div>
@@ -295,78 +411,85 @@
   </div>
 </section>
 
-<!-- 3D -->
-<section id="three">
+<!-- 09 3D -->
+<section id="three" data-chapter="3D and AR/VR" data-hint="the view tilts up as you scroll">
   <div class="wrap">
     <div class="eyebrow">AR / VR</div>
     <h2>Walk the route <em>in 3D.</em></h2>
     <p class="lead">Buildings rise from the map, floors stack, and a marker walks the route, up the stairs or into the Block A lift. Rotate, zoom, or press Enter VR on a headset.</p>
     <div class="shot" id="shot" style="margin-top:44px"><img src="assets/3d-view.jpg" alt="3D view of the campus with the route from the Main Gate to the AR/VR Lab" loading="lazy" width="1400" height="465"></div>
     <div class="feature-list">
-      <div><b>Floors as nodes</b>Stairs and lift edges join the 2nd- and 3rd-floor labs.</div>
-      <div><b>Live in the browser</b>The same Dijkstra, rewritten in JavaScript, with no server needed.</div>
-      <div><b>WebXR ready</b>An Enter VR button for headsets, and a base for AR markers.</div>
+      <div class="spot-card"><b>Floors as nodes</b>Stairs and lift edges join the 2nd- and 3rd-floor labs.</div>
+      <div class="spot-card"><b>Live in the browser</b>The same Dijkstra, rewritten in JavaScript, with no server needed.</div>
+      <div class="spot-card"><b>WebXR ready</b>An Enter VR button for headsets, and a base for AR markers.</div>
     </div>
   </div>
 </section>
 
-<!-- DELIVERABLES -->
-<section id="deliver">
+<!-- 10 DELIVERABLES -->
+<section id="deliver" data-chapter="Deliverables" data-hint="code, report and slides">
   <div class="wrap">
     <div class="eyebrow">Deliverables</div>
     <h2>Everything for the <em>final review.</em></h2>
     <div class="deliv">
-      <a href="https://github.com/varunkarthickpro/VirtualCampusPlanner"><small>01 · Code</small><b>GitHub repository</b><span>Code, data, tests and a README with how to run it.</span></a>
-      <a href="https://github.com/varunkarthickpro/VirtualCampusPlanner/blob/main/report/Virtual_Campus_Tour_Planner_Report.pdf"><small>02 · Report</small><b>Analysis report</b><span>9 pages: problem, data, method, results, conclusions.</span></a>
-      <a href="https://github.com/varunkarthickpro/VirtualCampusPlanner/blob/main/report/Virtual_Campus_Tour_Planner_Slides.pptx"><small>03 · Talk</small><b>Presentation</b><span>7 slides for the 5-minute talk and live demo.</span></a>
+      <a class="spot-card" href="https://github.com/varunkarthickpro/VirtualCampusPlanner"><small>01 · Code</small><b>GitHub repository</b><span>Code, data, tests and a README with how to run it.</span></a>
+      <a class="spot-card" href="https://github.com/varunkarthickpro/VirtualCampusPlanner/tree/main/report"><small>02 · Report</small><b>Project report</b><span>Problem, data, method, results and conclusions.</span></a>
+      <a class="spot-card" href="https://github.com/varunkarthickpro/VirtualCampusPlanner/tree/main/report"><small>03 · Talk</small><b>Presentation</b><span>Slides for the talk and live demo.</span></a>
     </div>
     <div class="team">
-      <div class="member"><i>VK</i><div><b>Varun Karthick K</b><span>Team lead · algorithms</span></div></div>
-      <div class="member"><i>+</i><div><b>Team member</b><span>Campus map data</span></div></div>
-      <div class="member"><i>+</i><div><b>Team member</b><span>Testing and charts</span></div></div>
-      <div class="member"><i>+</i><div><b>Team member</b><span>3D view and slides</span></div></div>
+      <div class="member"><i>VK</i><div><b>Varun Karthick K</b><span>2023BIFT07AED014 · B.Tech IT</span></div></div>
+      <div class="member"><i>SC</i><div><b>Mr. Sudhir Chaudhary</b><span>Class In-charge</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section id="cta">
-  <div class="blob a" style="top:auto;bottom:-260px;right:20%"></div>
+<!-- 11 CTA -->
+<section id="cta" data-chapter="Try it" data-hint="open the planner">
+  <div class="aurora"><i></i><i></i><i></i></div>
   <div class="wrap">
     <h2>Pick a start. Pick a place. <em>Go.</em></h2>
     <div class="hero-ctas"><a class="btn primary magnetic" href="planner.html">Launch the planner
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost magnetic" href="#hero" data-goto="#hero">Back to the top</a></div>
   </div>
 </section>
 
-<footer><div class="wrap"><span>Virtual Campus Tour Planner · Alliance University · Class in-charge: Sudhir Chaudhary</span><span>Built with Python, three.js and GSAP</span></div></footer>
+<footer><div class="wrap"><span>Virtual Campus Tour Planner · Alliance University · Winter Break Activity</span><span>Built with Python, three.js, GSAP, Lenis and Vanta.js</span></div></footer>
 
-<script src="campus-data.js?v=2026-12-10-swap"></script>
+<script src="campus-data.js?v=2026-12-11"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/vanta/three-r134.min.js"></script>
+<script src="vendor/vanta/vanta.net.min.js"></script>
 <script>
 (() => {
 const C = window.CAMPUS, N = Object.fromEntries(C.nodes.map(n => [n.id, n]));
 const NS = "http://www.w3.org/2000/svg";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = matchMedia("(hover:hover) and (pointer:fine)").matches;
 
-// ------------------------------------------------ Dijkstra (same as the planner)
+// ======================================================== Dijkstra (same as the planner)
 function dijkstra(src, dst, accessible) {
   const adj = {}; C.nodes.forEach(n => adj[n.id] = []);
   C.edges.forEach(e => { if (accessible && !e.accessible) return; adj[e.u].push([e.v, e]); adj[e.v].push([e.u, e]); });
-  const dist = { [src]: 0 }, prev = {}, done = new Set(), pq = [[0, src]];
+  const dist = { [src]: 0 }, prev = {}, prevE = {}, done = new Set(), pq = [[0, src]];
   while (pq.length) {
     pq.sort((a, b) => a[0] - b[0]); const [d, u] = pq.shift();
     if (done.has(u)) continue; done.add(u); if (u === dst) break;
-    for (const [v, e] of adj[u]) { const nd = d + e.distance; if (nd < (dist[v] ?? Infinity)) { dist[v] = nd; prev[v] = u; pq.push([nd, v]); } }
+    for (const [v, e] of adj[u]) { const nd = d + e.distance; if (nd < (dist[v] ?? Infinity)) { dist[v] = nd; prev[v] = u; prevE[v] = e; pq.push([nd, v]); } }
   }
-  const path = [dst]; while (path[0] !== src) path.unshift(prev[path[0]]);
-  return { path, distance: dist[dst] };
+  const path = [dst], edges = []; while (path[0] !== src) { edges.unshift(prevE[path[0]]); path.unshift(prev[path[0]]); }
+  return { path, edges, distance: dist[dst] };
 }
+const speed = { road:1.3, footpath:1.3, corridor:1.2, ramp:1.0, stairs:0.6, lift:1.0 };
+const edgeTime = e => e.distance / (speed[e.type] || 1.3) + (e.type === "lift" ? 40 : 0);
 
-// ------------------------------------------------ campus SVG
+// ======================================================== campus SVG
 const minX = -30, maxX = 760, minY = 130, maxY = 480;
 const sx = 800 / (maxX - minX), sy = 420 / (maxY - minY);
 const P = n => [ (n.x - minX + n.floor * 7) * sx, (maxY - n.y - n.floor * 7) * sy ];
@@ -377,14 +500,13 @@ function drawCampus(svg, labels) {
   for (const e of C.edges) {
     const [x1, y1] = P(N[e.u]), [x2, y2] = P(N[e.v]);
     const stairs = e.type === "stairs", green = e.type === "ramp" || e.type === "lift";
-    el("line", { x1, y1, x2, y2, class: "edge", stroke: stairs ? "#ef5b5b" : green ? "#3ccf8e" : "#2a4258",
+    el("line", { x1, y1, x2, y2, class: "edge", stroke: stairs ? "#ef5b5b" : green ? "#3ccf8e" : "#294157",
       "stroke-width": stairs || green ? 1.6 : 1.4, "stroke-dasharray": stairs ? "4 4" : "none" }, g.edges);
   }
   for (const n of C.nodes) {
     const [x, y] = P(n), hidden = n.category === "junction" || n.category === "access";
     if (!hidden) el("circle", { cx: x, cy: y, r: 14, fill: COL[n.category] || "#fff", opacity: .08, class: "halo" }, g.nodes);
-    el("circle", { cx: x, cy: y, r: hidden ? 2.5 : 5.5, fill: hidden ? "#2a4258" : (COL[n.category] || "#fff"),
-      stroke: "#08121c", "stroke-width": 2, class: "node", "data-id": n.id }, g.nodes);
+    el("circle", { cx: x, cy: y, r: hidden ? 2.5 : 5.5, fill: hidden ? "#294157" : (COL[n.category] || "#fff"), stroke: "#060e17", "stroke-width": 2, class: "node" }, g.nodes);
   }
   for (const [id, dx, dy, anchor] of labels) {
     const [x, y] = P(N[id]);
@@ -393,116 +515,266 @@ function drawCampus(svg, labels) {
   }
   return g;
 }
-function routePath(svg, group, path, colour, width, glow) {
+function routePath(group, path, colour, width, glow) {
   const d = path.map((id, i) => (i ? "L" : "M") + P(N[id]).map(v => v.toFixed(1)).join(" ")).join(" ");
-  if (glow) el("path", { d, fill: "none", stroke: colour, "stroke-width": width + 8, opacity: .18, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, class: "glow" }, group);
-  return el("path", { d, fill: "none", stroke: colour, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1 }, group);
+  let gl = null;
+  if (glow) gl = el("path", { d, fill: "none", stroke: colour, "stroke-width": width + 9, opacity: .2, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1 }, group);
+  const p = el("path", { d, fill: "none", stroke: colour, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1 }, group);
+  p._glow = gl; return p;
 }
 
-const hero = document.getElementById("heroMap");
-const hg = drawCampus(hero, [["MAIN_GATE", -8, -12, "start"], ["ADMIN", 10, 16], ["PARKING", -10, -12, "end"], ["LIBRARY", 10, -10],
+// hero map
+const hero = $("#heroMap");
+const hg = drawCampus(hero, [["MAIN_GATE", -8, -12], ["ADMIN", 10, 16], ["PARKING", -10, -12, "end"], ["LIBRARY", 10, -10],
   ["ARVR_LAB", 12, -8], ["AUDITORIUM", 10, -10], ["FOOD_COURT", 10, 18], ["FOOTBALL", -10, -14, "end"], ["HOSTEL_G", 10, 16], ["HOSTEL_B", 12, 4], ["ACAD_B", 10, 18]]);
 const heroRoute = dijkstra("MAIN_GATE", "ARVR_LAB", false);
-const hr = routePath(hero, hg.routes, heroRoute.path, "#ff8a3d", 4, true);
-const walker = el("circle", { r: 7, fill: "#fff", stroke: "#ff8a3d", "stroke-width": 3 }, hero);
-const [wx, wy] = P(N.MAIN_GATE); walker.setAttribute("cx", 0); walker.setAttribute("cy", 0);
+const hr = routePath(hg.routes, heroRoute.path, "#ff8a3d", 4, true);
+const walker = el("circle", { r: 7, fill: "#fff", stroke: "#ff8a3d", "stroke-width": 3, cx: 0, cy: 0 }, hero);
 
-const acc = document.getElementById("accessMap");
-const ag = drawCampus(acc, [["AMPHI", -6, 22, "middle"], ["LIBRARY", 10, -10], ["PARKING", -10, -12, "end"], ["ATM", 0, 22, "middle"],
-  ["MAIN_GATE", -8, -12], ["ADMIN", 10, 16], ["ACAD_A", 12, 18]]);
+// tour map: scroll moves the walker along the route
+const tourSvg = $("#tourMap");
+const tg = drawCampus(tourSvg, [["MAIN_GATE", -8, -12], ["LIBRARY", 10, -10], ["ACAD_A", 14, 20], ["ARVR_LAB", 12, -10], ["SECURITY", -6, 22], ["ADMIN", 10, 16], ["PARKING", -10, -12, "end"]]);
+const tourHalo = el("circle", { r: 18, fill: "#ff8a3d", opacity: .25, cx: 0, cy: 0 }, tourSvg);
+const tourWalker = el("circle", { r: 8, fill: "#fff", stroke: "#ff8a3d", "stroke-width": 3.5, cx: 0, cy: 0 }, tourSvg);
+let tour = null, tourAcc = false, tourP = 0;
+function stepText(b, e) {
+  const nb = N[b], nm = nb.name.split(" (")[0];
+  if (e.type === "lift") return [`Lift to floor ${nb.floor}`, nm];
+  if (e.type === "stairs") return [`Take the steps`, nm];
+  if (e.type === "ramp") return [`Use the ramp`, nm];
+  return [`Walk the ${e.type}`, nm];
+}
+function buildTour() {
+  const r = dijkstra("MAIN_GATE", "ARVR_LAB", tourAcc);
+  tg.routes.innerHTML = "";
+  const base = routePath(tg.routes, r.path, "#ff8a3d", 2, false); base.setAttribute("opacity", .25);
+  const live = routePath(tg.routes, r.path, "#ff8a3d", 5, true);
+  const pts = r.path.map(id => P(N[id]));
+  const segLen = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]) || 1);
+  const total = segLen.reduce((a, b) => a + b, 0);
+  const cum = [0]; segLen.forEach(l => cum.push(cum.at(-1) + l / total));
+  $("#tTotal").textContent = Math.round(r.distance) + " m";
+  $("#tourSteps").innerHTML = r.path.slice(1).map((b, i) => { const [a, nm] = stepText(b, r.edges[i]);
+    return `<li><b>${a} &rarr; ${nm}</b><small>${r.edges[i].type} · ${Math.round(r.edges[i].distance)} m</small></li>`; }).join("");
+  tour = { r, pts, cum, live };
+  setTour(tourP);
+}
+function setTour(p) {
+  tourP = p; if (!tour) return;
+  const { r, pts, cum, live } = tour;
+  let i = 1; while (i < cum.length - 1 && p > cum[i]) i++;
+  const f = gsap.utils.clamp(0, 1, (p - cum[i - 1]) / Math.max(1e-9, cum[i] - cum[i - 1]));
+  const x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, y = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f;
+  tourWalker.setAttribute("cx", x); tourWalker.setAttribute("cy", y); tourHalo.setAttribute("cx", x); tourHalo.setAttribute("cy", y);
+  [live, live._glow].forEach(l => { l.setAttribute("stroke-dasharray", "1"); l.setAttribute("stroke-dashoffset", 1 - p); });
+  let m = 0, t = 0;
+  r.edges.forEach((e, k) => { const w = k < i - 1 ? 1 : k === i - 1 ? f : 0; m += e.distance * w; t += edgeTime(e) * w; });
+  $("#tMeters").textContent = Math.round(m) + " m";
+  $("#tTime").textContent = `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
+  $$("#tourSteps li").forEach((li, k) => { li.classList.toggle("done", k < i - 1 || p >= .999); li.classList.toggle("on", k === i - 1 && p < .999 && p > 0); });
+}
+$$("#tourMode button").forEach(b => b.addEventListener("click", () => {
+  $$("#tourMode button").forEach(x => x.classList.toggle("on", x === b)); tourAcc = b.dataset.acc === "1"; buildTour(); }));
+buildTour();
+
+// access map
+const acc = $("#accessMap");
+const ag = drawCampus(acc, [["AMPHI", -6, 22, "middle"], ["LIBRARY", 10, -10], ["PARKING", -10, -12, "end"], ["ATM", 0, 22, "middle"], ["MAIN_GATE", -8, -12], ["ADMIN", 10, 16], ["ACAD_A", 12, 18]]);
 const s1 = dijkstra("AMPHI", "LIBRARY", false), s2 = dijkstra("AMPHI", "LIBRARY", true);
-const ar2 = routePath(acc, ag.routes, s2.path, "#ff8a3d", 5, true);
-const ar1 = routePath(acc, ag.routes, s1.path, "#4ea8de", 5, true);
+const ar2 = routePath(ag.routes, s2.path, "#ff8a3d", 5, true);
+const ar1 = routePath(ag.routes, s1.path, "#4ea8de", 5, true);
 
-// ------------------------------------------------ toy graph for the Dijkstra walkthrough
-const toy = document.getElementById("toy");
+// toy graph
+const toy = $("#toy");
 const T = { A:[50,150,"Gate"], B:[190,55,"Security"], C:[190,245,"Plaza"], D:[360,55,"Library"], E:[360,245,"Block A"], F:[505,150,"Lab"] };
 const TE = [["A","B",4],["A","C",2],["B","C",1],["B","D",5],["C","E",8],["D","E",2],["D","F",6],["E","F",3]];
 const toyEdges = {};
 for (const [a, b, w] of TE) {
   const [x1, y1] = T[a], [x2, y2] = T[b];
-  toyEdges[a + b] = el("line", { x1, y1, x2, y2, stroke: "#2a4258", "stroke-width": 2.5 }, toy);
-  const t = el("text", { x: (x1 + x2) / 2 + (a + b === "BC" ? 10 : 0), y: (y1 + y2) / 2 - 8, "font-size": 13, fill: "#6f879b", "text-anchor": "middle" }, toy);
-  t.textContent = w;
+  toyEdges[a + b] = el("line", { x1, y1, x2, y2, stroke: "#294157", "stroke-width": 2.5 }, toy);
+  const t = el("text", { x: (x1 + x2) / 2 + (a + b === "BC" ? 10 : 0), y: (y1 + y2) / 2 - 8, "font-size": 13, fill: "#6f879b", "text-anchor": "middle" }, toy); t.textContent = w;
 }
 const pathLine = el("path", { d: "M50 150 L190 245 L360 245 L505 150", fill: "none", stroke: "#ff8a3d", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, toy);
 const toyNode = {}, distTxt = {};
 for (const k in T) {
   const [x, y, name] = T[k];
-  toyNode[k] = el("circle", { cx: x, cy: y, r: 24, fill: "#0f2132", stroke: "#2a4258", "stroke-width": 2.5 }, toy);
+  toyNode[k] = el("circle", { cx: x, cy: y, r: 24, fill: "#0f2132", stroke: "#294157", "stroke-width": 2.5 }, toy);
   const nm = el("text", { x, y: y + (y < 150 ? -34 : 44), "font-size": 13, fill: "#9fb3c6", "text-anchor": "middle" }, toy); nm.textContent = name;
   distTxt[k] = {};
 }
 const vals = { A:["0"], B:["∞","4","3"], C:["∞","2"], D:["∞","8"], E:["∞","10"], F:["∞","14","13"] };
 for (const k in vals) for (const v of vals[k]) {
   const [x, y] = T[k];
-  const t = el("text", { x, y: y + 6, "font-size": 17, "font-weight": 700, fill: "#eaf1f7", "text-anchor": "middle", opacity: v === vals[k][0] ? 1 : 0, "font-family": "Space Grotesk, sans-serif" }, toy);
+  const t = el("text", { x, y: y + 6, "font-size": 17, "font-weight": 700, fill: "#eef3f8", "text-anchor": "middle", opacity: v === vals[k][0] ? 1 : 0, "font-family": "Space Grotesk, sans-serif" }, toy);
   t.textContent = v; distTxt[k][v] = t;
 }
 
-// ------------------------------------------------ animation
-gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
-const mm = gsap.matchMedia();
+// ======================================================== chapters + scroll guide
+const chapters = $$("section[data-chapter]");
+const rail = $("#rail");
+chapters.forEach(s => { const a = document.createElement("a"); a.href = "#" + s.id; a.dataset.goto = "#" + s.id;
+  a.innerHTML = `${s.dataset.chapter}<i></i>`; rail.appendChild(a); });
+const railLinks = $$("#rail a");
+let current = 0;
+function setChapter(i) {
+  current = i; const s = chapters[i];
+  $("#gNum").textContent = `${String(i + 1).padStart(2, "0")} / ${chapters.length}`;
+  $("#gTxt").innerHTML = `${s.dataset.chapter} <span>· ${s.dataset.hint}</span>`;
+  railLinks.forEach((a, k) => { a.classList.toggle("on", k === i); a.classList.toggle("done", k < i); });
+  $("#gNext").style.transform = i === chapters.length - 1 ? "rotate(180deg)" : "";
+}
+setChapter(0);
 
+gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+
+// ======================================================== Lenis smooth scroll, driven by GSAP's ticker
+const lenis = new Lenis({ lerp: 0.085 });
+lenis.on("scroll", ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+const goTo = target => lenis.scrollTo(target, { duration: 1.6, easing: t => 1 - Math.pow(1 - t, 4) });
+document.addEventListener("click", e => { const a = e.target.closest("[data-goto]"); if (!a) return; e.preventDefault(); goTo(a.dataset.goto); });
+$("#gNext").addEventListener("click", () => goTo(current === chapters.length - 1 ? "#hero" : chapters[current + 1]));
+addEventListener("keydown", e => {
+  if (!e.shiftKey) return;
+  if (e.key === "ArrowDown") { e.preventDefault(); goTo(chapters[Math.min(current + 1, chapters.length - 1)]); }
+  if (e.key === "ArrowUp") { e.preventDefault(); goTo(chapters[Math.max(current - 1, 0)]); }
+});
+chapters.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: "top 55%", end: "bottom 55%", onToggle: self => self.isActive && setChapter(i), refreshPriority: -10 }));
+
+// ======================================================== Vanta NET background (a moving network, like the campus graph)
+let vanta = null;
+function startVanta() {
+  if (vanta || reduce || !window.VANTA) return;
+  try {
+    vanta = VANTA.NET({ el: "#vanta", THREE: window.THREE, mouseControls: true, touchControls: true, gyroControls: false,
+      minHeight: 200, minWidth: 200, scale: 1, scaleMobile: 1, color: 0xff8a3d, backgroundColor: 0x060e17,
+      points: 11, maxDistance: 21, spacing: 17, showDots: true });
+  } catch (e) { console.warn("Vanta unavailable", e); }
+}
+function stopVanta() { if (vanta) { vanta.destroy(); vanta = null; } }
+ScrollTrigger.create({ trigger: "#hero", start: "top bottom", end: "bottom top", onToggle: self => self.isActive ? startVanta() : stopVanta(), refreshPriority: -10 });
+
+// ======================================================== lighting and interaction
+if (finePointer && !reduce) {
+  const cur = $("#cursor"), cx = gsap.quickTo(cur, "x", { duration: .35, ease: "power3" }), cy = gsap.quickTo(cur, "y", { duration: .35, ease: "power3" });
+  addEventListener("mousemove", e => {
+    cx(e.clientX); cy(e.clientY);
+    document.documentElement.style.setProperty("--mx", e.clientX + "px"); document.documentElement.style.setProperty("--my", e.clientY + "px");
+  });
+  document.addEventListener("mouseover", e => cur.classList.toggle("big", !!e.target.closest("a,button,.spot-card")));
+} else { $("#cursor").remove(); }
+// spotlight cards (inspired by React Bits SpotlightCard)
+$$(".spot-card").forEach(c => c.addEventListener("mousemove", e => {
+  const r = c.getBoundingClientRect(); c.style.setProperty("--x", (e.clientX - r.left) + "px"); c.style.setProperty("--y", (e.clientY - r.top) + "px"); }));
+// click sparks (inspired by React Bits ClickSpark)
+const cv = $("#sparks"), ctx = cv.getContext("2d"); let sparks = [];
+const fit = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }; fit(); addEventListener("resize", fit);
+addEventListener("click", e => { if (reduce) return; const t = performance.now();
+  for (let i = 0; i < 10; i++) sparks.push({ x: e.clientX, y: e.clientY, a: i / 10 * Math.PI * 2, t }); });
+gsap.ticker.add(() => {
+  if (!sparks.length) return; const now = performance.now(), d = devicePixelRatio;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  sparks = sparks.filter(s => { const k = (now - s.t) / 450; if (k >= 1) return false;
+    const e = 1 - Math.pow(1 - k, 3), r1 = 6 + 26 * e, r2 = r1 + 12 * (1 - k);
+    ctx.strokeStyle = `rgba(255,${150 + 60 * (1 - k) | 0},80,${1 - k})`; ctx.lineWidth = 2 * d; ctx.beginPath();
+    ctx.moveTo((s.x + Math.cos(s.a) * r1) * d, (s.y + Math.sin(s.a) * r1) * d); ctx.lineTo((s.x + Math.cos(s.a) * r2) * d, (s.y + Math.sin(s.a) * r2) * d); ctx.stroke();
+    return true; });
+  if (!sparks.length) ctx.clearRect(0, 0, cv.width, cv.height);
+});
+// magnetic buttons (inspired by React Bits Magnet)
+$$(".magnetic").forEach(b => {
+  const xTo = gsap.quickTo(b, "x", { duration: .4, ease: "power3" }), yTo = gsap.quickTo(b, "y", { duration: .4, ease: "power3" });
+  b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .3); yTo((e.clientY - r.top - r.height / 2) * .4); });
+  b.addEventListener("mouseleave", () => { xTo(0); yTo(0); });
+});
+// tilt cards
+$$(".tilt").forEach(c => {
+  const rx = gsap.quickTo(c, "rotationX", { duration: .5, ease: "power3" }), ry = gsap.quickTo(c, "rotationY", { duration: .5, ease: "power3" });
+  c.addEventListener("mousemove", e => { const r = c.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 14); rx(-((e.clientY - r.top) / r.height - .5) * 14); });
+  c.addEventListener("mouseleave", () => { rx(0); ry(0); });
+});
+if (finePointer && !reduce) {
+  const hc = $("#heroCard"), hx = gsap.quickTo(hc, "rotationY", { duration: .8, ease: "power3" }), hy = gsap.quickTo(hc, "rotationX", { duration: .8, ease: "power3" });
+  gsap.set(hc, { transformPerspective: 1200 });
+  $("#hero").addEventListener("mousemove", e => { hx((e.clientX / innerWidth - .5) * 10); hy(-(e.clientY / innerHeight - .5) * 8); });
+}
+
+// ======================================================== text splitting
+function splitChars(node) {
+  [...node.childNodes].forEach(ch => {
+    if (ch.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      ch.textContent.split(/(\s+)/).forEach(word => {
+        if (!word) return;
+        if (/^\s+$/.test(word)) { frag.appendChild(document.createTextNode(" ")); return; }
+        const w = document.createElement("span"); w.className = "w";
+        [...word].forEach(c => { const s = document.createElement("span"); s.className = "c"; s.textContent = c; w.appendChild(s); });
+        frag.appendChild(w);
+      });
+      ch.replaceWith(frag);
+    } else splitChars(ch);
+  });
+}
+function splitWords(node) {
+  [...node.childNodes].forEach(ch => {
+    if (ch.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      ch.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(" ")); return; }
+        const s = document.createElement("span"); s.className = "rw"; s.textContent = w; frag.appendChild(s); });
+      ch.replaceWith(frag);
+    } else splitWords(ch);
+  });
+}
+
+// ======================================================== scroll story
+const mm = gsap.matchMedia();
 mm.add("(prefers-reduced-motion: no-preference)", () => {
-  // progress bar
   gsap.to("#progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .3 } });
 
-  // hero title: split into characters, wrapped per word
-  const title = document.getElementById("heroTitle");
-  const wrapChars = node => {
-    [...node.childNodes].forEach(ch => {
-      if (ch.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        ch.textContent.split(/(\s+)/).forEach(word => {
-          if (!word) return;
-          if (/^\s+$/.test(word)) { frag.appendChild(document.createTextNode(" ")); return; }
-          const w = document.createElement("span"); w.className = "w";
-          [...word].forEach(c => { const s = document.createElement("span"); s.className = "c"; s.textContent = c; w.appendChild(s); });
-          frag.appendChild(w);
-        });
-        ch.replaceWith(frag);
-      } else wrapChars(ch);
-    });
-  };
-  wrapChars(title);
-
-  const edges = hero.querySelectorAll(".edge"), nodes = hero.querySelectorAll(".node, .halo");
+  lenis.stop();
+  splitChars($("#heroTitle"));
   const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-  intro.from("nav", { y: -40, autoAlpha: 0, duration: .8 })
-       .from("#heroTitle .c", { yPercent: 110, duration: .9, stagger: .018 }, "-=.5")
-       .from("#hero .reveal", { y: 24, autoAlpha: 0, duration: .8, stagger: .1 }, "-=.6")
-       .from("#heroCard", { y: 60, autoAlpha: 0, rotateX: 8, duration: 1.1 }, "-=1")
-       .from(edges, { autoAlpha: 0, duration: .6, stagger: { each: .015, from: "random" } }, "-=.7")
-       .from(nodes, { scale: 0, transformOrigin: "50% 50%", duration: .5, stagger: { each: .012, from: "random" }, ease: "back.out(3)" }, "-=.6")
+  intro.to("#loader .bar i", { scaleX: 1, duration: 1.1, ease: "power2.inOut" })
+       .to("#loader .ld", { y: -20, autoAlpha: 0, duration: .5 })
+       .to("#loader", { clipPath: "inset(0 0 100% 0)", duration: .9, ease: "expo.inOut", onComplete: () => { $("#loader").remove(); lenis.start(); } }, "-=.15")
+       .add(startVanta, "<")
+       .from("nav", { y: -40, autoAlpha: 0, duration: .8 }, "-=.4")
+       .from("#heroTitle .c", { yPercent: 115, rotate: 6, duration: 1, stagger: .02 }, "-=.6")
+       .from("#hero .h-reveal", { y: 26, autoAlpha: 0, duration: .8, stagger: .1 }, "-=.7")
+       .from("#heroCard", { y: 70, autoAlpha: 0, duration: 1.2 }, "-=1")
+       .from(hero.querySelectorAll(".edge"), { autoAlpha: 0, duration: .6, stagger: { each: .012, from: "random" } }, "-=.8")
+       .from(hero.querySelectorAll(".node, .halo"), { scale: 0, transformOrigin: "50% 50%", duration: .5, stagger: { each: .01, from: "random" }, ease: "back.out(3)" }, "-=.6")
        .from("#heroMap .lbl", { autoAlpha: 0, duration: .5, stagger: .03 }, "-=.3")
-       .fromTo(hero.querySelectorAll("#heroMap path"), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, "-=.2")
-       .to({ v: 0 }, { v: 1, duration: 1.6, ease: "power2.inOut", onUpdate() {
-            const p = this.targets()[0].v;
-            document.getElementById("heroDist").textContent = Math.round(heroRoute.distance * p) + " m";
-            document.getElementById("heroTime").textContent = (7.1 * p).toFixed(1) + " min"; } }, "<")
-       .from(walker, { autoAlpha: 0, duration: .3 });
-  gsap.to(walker, { motionPath: { path: hr, align: hr, alignOrigin: [.5, .5] }, duration: 6, ease: "none", repeat: -1, delay: 4.2 });
-  gsap.set(walker, { x: wx, y: wy });
-  gsap.to(".blob.a", { x: -60, y: 40, duration: 9, yoyo: true, repeat: -1, ease: "sine.inOut" });
-  gsap.to(".blob.b", { x: 80, y: -30, duration: 11, yoyo: true, repeat: -1, ease: "sine.inOut" });
-  gsap.to("#heroCard", { yPercent: -8, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
+       .fromTo([hr, hr._glow], { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, "-=.2")
+       .to({ v: 0 }, { v: 1, duration: 1.6, ease: "power2.inOut", onUpdate() { const p = this.targets()[0].v;
+            $("#heroDist").textContent = Math.round(heroRoute.distance * p) + " m"; $("#heroTime").textContent = (7.1 * p).toFixed(1) + " min"; } }, "<")
+       .from("#guide", { y: 80, autoAlpha: 0, duration: .8 }, "-=1.2")
+       .from("#rail a", { x: 20, autoAlpha: 0, stagger: .05, duration: .5 }, "<")
+       .from(".scroll-cue", { autoAlpha: 0, duration: .6 }, "<")
+       .add(() => gsap.to(walker, { motionPath: { path: hr, align: hr, alignOrigin: [.5, .5] }, duration: 6, ease: "none", repeat: -1 }));
+  gsap.to("#heroCard", { yPercent: -10, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(".scroll-cue", { opacity: 0, scrollTrigger: { trigger: "#hero", start: "top top", end: "15% top", scrub: true } });
 
-  // counters
-  document.querySelectorAll("[data-count]").forEach(n => {
-    const target = parseFloat(n.dataset.count), dec = +(n.dataset.dec || 0), suf = n.dataset.suffix || "";
-    const o = { v: 0 };
-    gsap.to(o, { v: target, duration: 1.8, ease: "power2.out", scrollTrigger: { trigger: n, start: "top 88%", once: true },
-      onUpdate: () => n.textContent = o.v.toFixed(dec) + suf });
-  });
-  gsap.from(".stat", { y: 30, autoAlpha: 0, duration: .8, stagger: .08, ease: "power3.out", scrollTrigger: { trigger: ".stats", start: "top 85%" } });
+  // words light up (inspired by React Bits ScrollReveal)
+  splitWords($("#revealText"));
+  gsap.to("#revealText .rw", { opacity: 1, filter: "blur(0px)", stagger: .08, ease: "none",
+    scrollTrigger: { trigger: "#revealText", start: "top 80%", end: "bottom 45%", scrub: true } });
 
-  // pinned Dijkstra walkthrough
+  // count-up numbers (inspired by React Bits CountUp)
+  $$("[data-count]").forEach(n => { const target = parseFloat(n.dataset.count), dec = +(n.dataset.dec || 0), suf = n.dataset.suffix || "", o = { v: 0 };
+    gsap.to(o, { v: target, duration: 2, ease: "power2.out", scrollTrigger: { trigger: n, start: "top 90%", once: true }, onUpdate: () => n.textContent = o.v.toFixed(dec) + suf }); });
+  gsap.from(".stat", { y: 40, autoAlpha: 0, duration: .9, stagger: .08, ease: "power3.out", scrollTrigger: { trigger: ".stats", start: "top 88%" } });
+
+  // guided tour: pinned, the scroll walks the route
+  ScrollTrigger.create({ trigger: "#tour", start: "top top", end: "+=2400", pin: true, scrub: true, anticipatePin: 1,
+    onUpdate: self => setTour(gsap.utils.clamp(0, 1, (self.progress - .05) / .9)) });
+
+  // Dijkstra walkthrough (pinned)
   const steps = gsap.utils.toArray(".step"), dots = gsap.utils.toArray("#dots i");
   const settle = (tl, k, at) => tl.to(toyNode[k], { attr: { fill: "#ff8a3d22", stroke: "#ff8a3d" }, duration: .4 }, at);
   const swap = (tl, k, a, b, at) => tl.to(distTxt[k][a], { opacity: 0, duration: .2 }, at).to(distTxt[k][b], { opacity: 1, duration: .2 }, at + .1);
-  const showStep = (tl, i, at) => { tl.to(steps[i - 1], { autoAlpha: 0, y: -16, duration: .3 }, at).fromTo(steps[i], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .3 }, at + .2)
-      .to(dots[i], { backgroundColor: "#ff8a3d", duration: .2 }, at); };
+  const showStep = (tl, i, at) => tl.to(steps[i - 1], { autoAlpha: 0, y: -16, duration: .3 }, at).fromTo(steps[i], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .3 }, at + .2).to(dots[i], { backgroundColor: "#ff8a3d", duration: .2 }, at);
   const lt = gsap.timeline({ scrollTrigger: { trigger: "#how", start: "top top", end: "+=2600", scrub: .6, pin: true, anticipatePin: 1 } });
   settle(lt, "A", 0); swap(lt, "B", "∞", "4", .3); swap(lt, "C", "∞", "2", .3);
   showStep(lt, 1, 1); settle(lt, "C", 1.3); swap(lt, "B", "4", "3", 1.6); swap(lt, "E", "∞", "10", 1.6);
@@ -512,54 +784,43 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   ["AC", "CE", "EF"].forEach(k => lt.to(toyEdges[k], { attr: { stroke: "#ff8a3d" }, duration: .3 }, 6.6));
   lt.to({}, { duration: .6 });
 
-  // accessibility routes drawn on scroll
-  const accEdges = acc.querySelectorAll(".edge");
-  gsap.from(accEdges, { autoAlpha: 0, duration: .8, stagger: .01, scrollTrigger: { trigger: "#accessMap", start: "top 80%" } });
-  gsap.set(acc.querySelectorAll("path"), { strokeDasharray: 1, strokeDashoffset: 1 });
-  const at = gsap.timeline({ scrollTrigger: { trigger: "#access", start: "top 60%", end: "bottom 70%", scrub: .8 } });
-  at.to([ar1, ar1.previousSibling], { strokeDashoffset: 0, duration: 1 })
-    .to([ar2, ar2.previousSibling], { strokeDashoffset: 0, duration: 2 }, ">.2");
-  gsap.from(".cmp", { y: 30, autoAlpha: 0, stagger: .15, duration: .8, scrollTrigger: { trigger: ".compare", start: "top 85%" } });
+  // step-free routes draw on scroll
+  gsap.from(acc.querySelectorAll(".edge"), { autoAlpha: 0, duration: .8, stagger: .01, scrollTrigger: { trigger: "#accessMap", start: "top 80%" } });
+  gsap.set([ar1, ar1._glow, ar2, ar2._glow], { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.timeline({ scrollTrigger: { trigger: "#access", start: "top 60%", end: "bottom 70%", scrub: .8 } })
+    .to([ar1, ar1._glow], { strokeDashoffset: 0, duration: 1 }).to([ar2, ar2._glow], { strokeDashoffset: 0, duration: 2 }, ">.2");
 
-  // section headings + cards
-  gsap.utils.toArray("section .eyebrow, section h2, section .lead").forEach(h => {
-    if (h.closest("#hero") || h.closest("#how")) return;
-    gsap.from(h, { y: 40, autoAlpha: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 88%" } });
-  });
-  gsap.from(".card", { y: 60, autoAlpha: 0, rotate: 2, duration: .9, stagger: .12, ease: "power3.out", scrollTrigger: { trigger: ".cards", start: "top 82%" } });
+  // headings and cards
+  $$("section .eyebrow, section h2, section .lead").forEach(h => { if (h.closest("#hero") || h.closest("#how") || h.closest("#tour") || h.closest("#cta")) return;
+    gsap.from(h, { y: 46, autoAlpha: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 88%" } }); });
+  gsap.from(".card", { y: 70, autoAlpha: 0, rotationX: -20, duration: 1, stagger: .12, ease: "power3.out", scrollTrigger: { trigger: ".cards", start: "top 82%" } });
+  gsap.from(".cmp", { y: 30, autoAlpha: 0, stagger: .15, duration: .8, scrollTrigger: { trigger: ".compare", start: "top 88%" } });
 
-  // performance bars grow to scale
-  const maxV = 172.337;
-  document.querySelectorAll(".bar-fill").forEach(b => {
-    gsap.fromTo(b, { scaleX: 0 }, { scaleX: Math.max(.012, +b.dataset.v / maxV), duration: 1.6, ease: "power3.out",
-      scrollTrigger: { trigger: b, start: "top 90%" } });
-  });
+  // performance bars
+  $$(".bar-fill").forEach(b => gsap.fromTo(b, { scaleX: 0 }, { scaleX: Math.max(.012, +b.dataset.v / 172.337), duration: 1.8, ease: "power3.out", scrollTrigger: { trigger: b, start: "top 92%" } }));
 
-  // 3D screenshot tilts up as it enters
-  gsap.fromTo("#shot", { rotateX: 22, scale: .9, transformPerspective: 1200 }, { rotateX: 0, scale: 1, ease: "none",
-    scrollTrigger: { trigger: "#shot", start: "top 95%", end: "top 35%", scrub: true } });
-  gsap.from(".feature-list div, .deliv a, .member", { y: 30, autoAlpha: 0, duration: .7, stagger: .08, ease: "power3.out",
-    scrollTrigger: { trigger: ".feature-list", start: "top 90%" } });
-  gsap.from("#cta h2", { scale: .9, autoAlpha: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: "#cta", start: "top 75%" } });
+  // 3D screenshot tilts up, deliverables rise
+  gsap.fromTo("#shot", { rotateX: 26, scale: .88, transformPerspective: 1200 }, { rotateX: 0, scale: 1, ease: "none", scrollTrigger: { trigger: "#shot", start: "top 95%", end: "top 30%", scrub: true } });
+  gsap.from(".feature-list > div", { y: 30, autoAlpha: 0, duration: .7, stagger: .08, scrollTrigger: { trigger: ".feature-list", start: "top 92%" } });
+  gsap.from(".deliv a, .member", { y: 30, autoAlpha: 0, duration: .7, stagger: .08, scrollTrigger: { trigger: ".deliv", start: "top 90%" } });
 
-  // magnetic buttons
-  document.querySelectorAll(".magnetic").forEach(b => {
-    const xTo = gsap.quickTo(b, "x", { duration: .4, ease: "power3" }), yTo = gsap.quickTo(b, "y", { duration: .4, ease: "power3" });
-    b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .25); yTo((e.clientY - r.top - r.height / 2) * .35); });
-    b.addEventListener("mouseleave", () => { xTo(0); yTo(0); });
-  });
+  // aurora (inspired by React Bits Aurora)
+  gsap.utils.toArray(".aurora i").forEach((b, i) => gsap.to(b, { x: (i % 2 ? -1 : 1) * 120, y: (i ? 1 : -1) * 70, scale: 1.2, duration: 7 + i * 2, yoyo: true, repeat: -1, ease: "sine.inOut" }));
+  gsap.from("#cta h2", { scale: .9, autoAlpha: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: "#cta", start: "top 75%" } });
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
 });
 
-// reduced motion: show the finished state
+// reduced motion: finished state, no smoothing
 mm.add("(prefers-reduced-motion: reduce)", () => {
-  document.querySelectorAll("[data-count]").forEach(n => n.textContent = (+n.dataset.count).toFixed(+(n.dataset.dec || 0)) + (n.dataset.suffix || ""));
-  document.getElementById("heroDist").textContent = Math.round(heroRoute.distance) + " m";
-  document.getElementById("heroTime").textContent = "7.1 min";
+  $("#loader")?.remove();
+  $$("[data-count]").forEach(n => n.textContent = (+n.dataset.count).toFixed(+(n.dataset.dec || 0)) + (n.dataset.suffix || ""));
+  $("#heroDist").textContent = Math.round(heroRoute.distance) + " m"; $("#heroTime").textContent = "7.1 min";
   gsap.set(walker, { x: P(N.ARVR_LAB)[0], y: P(N.ARVR_LAB)[1] });
   gsap.set(pathLine, { attr: { "stroke-dashoffset": 0 } });
   Object.values(distTxt).forEach(o => { const ks = Object.keys(o); ks.forEach((k, i) => o[k].setAttribute("opacity", i === ks.length - 1 ? 1 : 0)); });
-  document.querySelectorAll(".bar-fill").forEach(b => b.style.transform = `scaleX(${Math.max(.012, b.dataset.v / 172.337)})`);
-  gsap.utils.toArray(".step").forEach((s, i, a) => s.style.opacity = i === a.length - 1 ? 1 : 0);
+  $$(".bar-fill").forEach(b => b.style.transform = `scaleX(${Math.max(.012, b.dataset.v / 172.337)})`);
+  $$(".step").forEach((s, i, a) => s.style.opacity = i === a.length - 1 ? 1 : 0);
+  setTour(1);
 });
 })();
 </script>
